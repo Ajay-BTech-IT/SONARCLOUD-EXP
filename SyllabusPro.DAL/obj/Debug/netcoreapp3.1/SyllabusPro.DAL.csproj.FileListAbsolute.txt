@@ -1,0 +1,13 @@
+F:\MahatSyllabus\SyllabusPro.DAL\bin\Debug\netcoreapp3.1\SyllabusPro.DAL.deps.json
+F:\MahatSyllabus\SyllabusPro.DAL\bin\Debug\netcoreapp3.1\SyllabusPro.DAL.dll
+F:\MahatSyllabus\SyllabusPro.DAL\bin\Debug\netcoreapp3.1\SyllabusPro.DAL.pdb
+F:\MahatSyllabus\SyllabusPro.DAL\bin\Debug\netcoreapp3.1\SyllabusPro.Models.dll
+F:\MahatSyllabus\SyllabusPro.DAL\bin\Debug\netcoreapp3.1\SyllabusPro.Models.pdb
+F:\MahatSyllabus\SyllabusPro.DAL\obj\Debug\netcoreapp3.1\SyllabusPro.DAL.csproj.AssemblyReference.cache
+F:\MahatSyllabus\SyllabusPro.DAL\obj\Debug\netcoreapp3.1\SyllabusPro.DAL.GeneratedMSBuildEditorConfig.editorconfig
+F:\MahatSyllabus\SyllabusPro.DAL\obj\Debug\netcoreapp3.1\SyllabusPro.DAL.AssemblyInfoInputs.cache
+F:\MahatSyllabus\SyllabusPro.DAL\obj\Debug\netcoreapp3.1\SyllabusPro.DAL.AssemblyInfo.cs
+F:\MahatSyllabus\SyllabusPro.DAL\obj\Debug\netcoreapp3.1\SyllabusPro.DAL.csproj.CoreCompileInputs.cache
+F:\MahatSyllabus\SyllabusPro.DAL\obj\Debug\netcoreapp3.1\Syllabus.DB3AC4CA.Up2Date
+F:\MahatSyllabus\SyllabusPro.DAL\obj\Debug\netcoreapp3.1\SyllabusPro.DAL.dll
+F:\MahatSyllabus\SyllabusPro.DAL\obj\Debug\netcoreapp3.1\SyllabusPro.DAL.pdb

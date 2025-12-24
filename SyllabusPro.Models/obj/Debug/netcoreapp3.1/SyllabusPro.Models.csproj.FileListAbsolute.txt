@@ -1,0 +1,10 @@
+F:\MahatSyllabus\SyllabusPro.Models\bin\Debug\netcoreapp3.1\SyllabusPro.Models.deps.json
+F:\MahatSyllabus\SyllabusPro.Models\bin\Debug\netcoreapp3.1\SyllabusPro.Models.dll
+F:\MahatSyllabus\SyllabusPro.Models\bin\Debug\netcoreapp3.1\SyllabusPro.Models.pdb
+F:\MahatSyllabus\SyllabusPro.Models\obj\Debug\netcoreapp3.1\SyllabusPro.Models.csproj.AssemblyReference.cache
+F:\MahatSyllabus\SyllabusPro.Models\obj\Debug\netcoreapp3.1\SyllabusPro.Models.GeneratedMSBuildEditorConfig.editorconfig
+F:\MahatSyllabus\SyllabusPro.Models\obj\Debug\netcoreapp3.1\SyllabusPro.Models.AssemblyInfoInputs.cache
+F:\MahatSyllabus\SyllabusPro.Models\obj\Debug\netcoreapp3.1\SyllabusPro.Models.AssemblyInfo.cs
+F:\MahatSyllabus\SyllabusPro.Models\obj\Debug\netcoreapp3.1\SyllabusPro.Models.csproj.CoreCompileInputs.cache
+F:\MahatSyllabus\SyllabusPro.Models\obj\Debug\netcoreapp3.1\SyllabusPro.Models.dll
+F:\MahatSyllabus\SyllabusPro.Models\obj\Debug\netcoreapp3.1\SyllabusPro.Models.pdb

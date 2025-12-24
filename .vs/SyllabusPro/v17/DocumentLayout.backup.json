@@ -1,0 +1,198 @@
+{
+  "Version": 1,
+  "WorkspaceRootPath": "F:\\MahatSyllabus\\",
+  "Documents": [
+    {
+      "AbsoluteMoniker": "D:0:0:{F7C49A61-28FA-4E30-B2D7-038CC9CCB902}|Admin\\Admin.csproj|f:\\mahatsyllabus\\admin\\views\\lesson\\lesson_list.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{F7C49A61-28FA-4E30-B2D7-038CC9CCB902}|Admin\\Admin.csproj|solutionrelative:admin\\views\\lesson\\lesson_list.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{F7C49A61-28FA-4E30-B2D7-038CC9CCB902}|Admin\\Admin.csproj|f:\\mahatsyllabus\\admin\\views\\material\\add_material.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{F7C49A61-28FA-4E30-B2D7-038CC9CCB902}|Admin\\Admin.csproj|solutionrelative:admin\\views\\material\\add_material.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{F7C49A61-28FA-4E30-B2D7-038CC9CCB902}|Admin\\Admin.csproj|f:\\mahatsyllabus\\admin\\controllers\\materialcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{F7C49A61-28FA-4E30-B2D7-038CC9CCB902}|Admin\\Admin.csproj|solutionrelative:admin\\controllers\\materialcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{F7C49A61-28FA-4E30-B2D7-038CC9CCB902}|Admin\\Admin.csproj|f:\\mahatsyllabus\\admin\\views\\lesson\\add_lesson.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{F7C49A61-28FA-4E30-B2D7-038CC9CCB902}|Admin\\Admin.csproj|solutionrelative:admin\\views\\lesson\\add_lesson.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{F7C49A61-28FA-4E30-B2D7-038CC9CCB902}|Admin\\Admin.csproj|f:\\mahatsyllabus\\admin\\views\\shared\\_layout.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{F7C49A61-28FA-4E30-B2D7-038CC9CCB902}|Admin\\Admin.csproj|solutionrelative:admin\\views\\shared\\_layout.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{F7C49A61-28FA-4E30-B2D7-038CC9CCB902}|Admin\\Admin.csproj|f:\\mahatsyllabus\\admin\\views\\material\\material_list.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{F7C49A61-28FA-4E30-B2D7-038CC9CCB902}|Admin\\Admin.csproj|solutionrelative:admin\\views\\material\\material_list.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{F7C49A61-28FA-4E30-B2D7-038CC9CCB902}|Admin\\Admin.csproj|f:\\mahatsyllabus\\admin\\views\\material\\update_material.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{F7C49A61-28FA-4E30-B2D7-038CC9CCB902}|Admin\\Admin.csproj|solutionrelative:admin\\views\\material\\update_material.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{F0C06D3B-8645-45CF-BE61-413C6E26DD79}|SyllabusPro.Models\\SyllabusPro.Models.csproj|f:\\mahatsyllabus\\syllabuspro.models\\materialmodel.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{F0C06D3B-8645-45CF-BE61-413C6E26DD79}|SyllabusPro.Models\\SyllabusPro.Models.csproj|solutionrelative:syllabuspro.models\\materialmodel.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{F0C06D3B-8645-45CF-BE61-413C6E26DD79}|SyllabusPro.Models\\SyllabusPro.Models.csproj|f:\\mahatsyllabus\\syllabuspro.models\\syllabuspro.models.csproj||{FA3CD31E-987B-443A-9B81-186104E8DAC1}|",
+      "RelativeMoniker": "D:0:0:{F0C06D3B-8645-45CF-BE61-413C6E26DD79}|SyllabusPro.Models\\SyllabusPro.Models.csproj|solutionrelative:syllabuspro.models\\syllabuspro.models.csproj||{FA3CD31E-987B-443A-9B81-186104E8DAC1}|"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{F7C49A61-28FA-4E30-B2D7-038CC9CCB902}|Admin\\Admin.csproj|f:\\mahatsyllabus\\admin\\program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{F7C49A61-28FA-4E30-B2D7-038CC9CCB902}|Admin\\Admin.csproj|solutionrelative:admin\\program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{F7C49A61-28FA-4E30-B2D7-038CC9CCB902}|Admin\\Admin.csproj|f:\\mahatsyllabus\\admin\\views\\tenant\\create_tenant.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{F7C49A61-28FA-4E30-B2D7-038CC9CCB902}|Admin\\Admin.csproj|solutionrelative:admin\\views\\tenant\\create_tenant.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    }
+  ],
+  "DocumentGroupContainers": [
+    {
+      "Orientation": 0,
+      "VerticalTabListWidth": 256,
+      "DocumentGroups": [
+        {
+          "DockedWidth": 200,
+          "SelectedChildIndex": 3,
+          "Children": [
+            {
+              "$type": "Document",
+              "DocumentIndex": 3,
+              "Title": "Add_Lesson.cshtml",
+              "DocumentMoniker": "F:\\MahatSyllabus\\Admin\\Views\\Lesson\\Add_Lesson.cshtml",
+              "RelativeDocumentMoniker": "Admin\\Views\\Lesson\\Add_Lesson.cshtml",
+              "ToolTip": "F:\\MahatSyllabus\\Admin\\Views\\Lesson\\Add_Lesson.cshtml",
+              "RelativeToolTip": "Admin\\Views\\Lesson\\Add_Lesson.cshtml",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAABIAAAAWAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-07-31T05:57:52.394Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 6,
+              "Title": "Update_Material.cshtml",
+              "DocumentMoniker": "F:\\MahatSyllabus\\Admin\\Views\\Material\\Update_Material.cshtml",
+              "RelativeDocumentMoniker": "Admin\\Views\\Material\\Update_Material.cshtml",
+              "ToolTip": "F:\\MahatSyllabus\\Admin\\Views\\Material\\Update_Material.cshtml",
+              "RelativeToolTip": "Admin\\Views\\Material\\Update_Material.cshtml",
+              "ViewState": "AgIAABsHAAAAAAAAAAAkwDcHAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-07-31T05:30:36.685Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 1,
+              "Title": "Add_Material.cshtml",
+              "DocumentMoniker": "F:\\MahatSyllabus\\Admin\\Views\\Material\\Add_Material.cshtml",
+              "RelativeDocumentMoniker": "Admin\\Views\\Material\\Add_Material.cshtml",
+              "ToolTip": "F:\\MahatSyllabus\\Admin\\Views\\Material\\Add_Material.cshtml",
+              "RelativeToolTip": "Admin\\Views\\Material\\Add_Material.cshtml",
+              "ViewState": "AgIAAHsAAAAAAAAAAAAAAJIAAABjAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-07-31T04:54:17.83Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 0,
+              "Title": "Lesson_List.cshtml",
+              "DocumentMoniker": "F:\\MahatSyllabus\\Admin\\Views\\Lesson\\Lesson_List.cshtml",
+              "RelativeDocumentMoniker": "Admin\\Views\\Lesson\\Lesson_List.cshtml",
+              "ToolTip": "F:\\MahatSyllabus\\Admin\\Views\\Lesson\\Lesson_List.cshtml",
+              "RelativeToolTip": "Admin\\Views\\Lesson\\Lesson_List.cshtml",
+              "ViewState": "AgIAAMUDAAAAAAAAAAAkwOEDAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-07-30T10:20:15.741Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 2,
+              "Title": "MaterialController.cs",
+              "DocumentMoniker": "F:\\MahatSyllabus\\Admin\\Controllers\\MaterialController.cs",
+              "RelativeDocumentMoniker": "Admin\\Controllers\\MaterialController.cs",
+              "ToolTip": "F:\\MahatSyllabus\\Admin\\Controllers\\MaterialController.cs",
+              "RelativeToolTip": "Admin\\Controllers\\MaterialController.cs",
+              "ViewState": "AgIAAF4BAAAAAAAAAAAAwHEBAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-07-31T04:31:06.046Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 5,
+              "Title": "Material_List.cshtml",
+              "DocumentMoniker": "F:\\MahatSyllabus\\Admin\\Views\\Material\\Material_List.cshtml",
+              "RelativeDocumentMoniker": "Admin\\Views\\Material\\Material_List.cshtml",
+              "ToolTip": "F:\\MahatSyllabus\\Admin\\Views\\Material\\Material_List.cshtml",
+              "RelativeToolTip": "Admin\\Views\\Material\\Material_List.cshtml",
+              "ViewState": "AgIAAP4GAAAAAAAAAAAkwBoHAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-07-30T10:22:19.435Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 4,
+              "Title": "_Layout.cshtml",
+              "DocumentMoniker": "F:\\MahatSyllabus\\Admin\\Views\\Shared\\_Layout.cshtml",
+              "RelativeDocumentMoniker": "Admin\\Views\\Shared\\_Layout.cshtml",
+              "ToolTip": "F:\\MahatSyllabus\\Admin\\Views\\Shared\\_Layout.cshtml",
+              "RelativeToolTip": "Admin\\Views\\Shared\\_Layout.cshtml",
+              "ViewState": "AgIAAPEEAAAAAAAAAAAAAAIFAAA5AAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-07-31T06:05:19.788Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 10,
+              "Title": "Create_tenant.cshtml",
+              "DocumentMoniker": "F:\\MahatSyllabus\\Admin\\Views\\tenant\\Create_tenant.cshtml",
+              "RelativeDocumentMoniker": "Admin\\Views\\tenant\\Create_tenant.cshtml",
+              "ToolTip": "F:\\MahatSyllabus\\Admin\\Views\\tenant\\Create_tenant.cshtml",
+              "RelativeToolTip": "Admin\\Views\\tenant\\Create_tenant.cshtml",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-07-31T06:04:10.481Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 9,
+              "Title": "Program.cs",
+              "DocumentMoniker": "F:\\MahatSyllabus\\Admin\\Program.cs",
+              "RelativeDocumentMoniker": "Admin\\Program.cs",
+              "ToolTip": "F:\\MahatSyllabus\\Admin\\Program.cs",
+              "RelativeToolTip": "Admin\\Program.cs",
+              "ViewState": "AgIAAAMAAAAAAAAAAAAAABQAAAAaAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-07-31T09:51:37.971Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 8,
+              "Title": "SyllabusPro.Models.csproj",
+              "DocumentMoniker": "F:\\MahatSyllabus\\SyllabusPro.Models\\SyllabusPro.Models.csproj",
+              "RelativeDocumentMoniker": "SyllabusPro.Models\\SyllabusPro.Models.csproj",
+              "ToolTip": "F:\\MahatSyllabus\\SyllabusPro.Models\\SyllabusPro.Models.csproj",
+              "RelativeToolTip": "SyllabusPro.Models\\SyllabusPro.Models.csproj",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAA0AAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000758|",
+              "WhenOpened": "2025-07-31T09:57:43.237Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 7,
+              "Title": "MaterialModel.cs",
+              "DocumentMoniker": "F:\\MahatSyllabus\\SyllabusPro.Models\\MaterialModel.cs",
+              "RelativeDocumentMoniker": "SyllabusPro.Models\\MaterialModel.cs",
+              "ToolTip": "F:\\MahatSyllabus\\SyllabusPro.Models\\MaterialModel.cs",
+              "RelativeToolTip": "SyllabusPro.Models\\MaterialModel.cs",
+              "ViewState": "AgIAABYAAAAAAAAAAAA/wCIAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-07-31T09:58:06.94Z"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

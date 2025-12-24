@@ -1,0 +1,370 @@
+
+					<!--This code generated from tDev Powered by Mahat, Build Number :#2024-01-001(Updated on 06-01-2024 12:57PM) on 7/28/2025 4:55:38 AM -->
+					@using Microsoft.AspNetCore.Http
+					@inject IHttpContextAccessor HttpContextAccessor
+                    @using Admin;
+					@model SyllabusPro.Models.MaterialModel
+					@{
+					ViewData["Title"] = "Material";
+					Layout = "~/Views/Shared/_Layout.cshtml";
+					}
+
+					<div class="">
+					     
+					<div class="">
+
+					      <div id="cma_printableArea">
+                           
+                            
+                            <div class="row printablerow"  style="padding:20px"> 
+                              <div class="col-sm-12 col-xs-12 p-1 entityname_craftmyapp_viewcontainer show-on-pdf" style="display:none;text-align:left">
+                            <h3>
+                            <img src="~/images/logo.png" style="height:60px;width:60px;">
+                            <b>Material</b>
+                            </h3>
+				
+                            <br />
+                            </div>
+                             
+				<div class="col-sm-12 col-xs-12 mt-3 Info_craftmyapp_container"><!--form_group_div_block-->
+					<div class="card card-blue card-section cma_section_band list_card_section list_card_tablet">
+							<div class="card-head">
+								<header>@Resource.info</header>
+							</div>
+							<div class="card-body card-container-Padding-NoShadow">
+								<div class="row">
+										<div class="col-sm-3 col-xs-12 p-2 course_craftmyapp_viewcontainer">
+								<div>
+									<div class="form-group form-group--float-above my-3" > 
+										<label for="course">@Resource.material_course</label><br>
+										<span class="auto_cls_course"></span>
+										<i class="form-group__bar" ></i>
+									</div>
+								</div>
+							</div>
+<div class="col-sm-3 col-xs-12 p-2 department_craftmyapp_viewcontainer">
+								<div>
+									<div class="form-group form-group--float-above my-3" > 
+										<label for="department">@Resource.material_department</label><br>
+										<span class="auto_cls_department"></span>
+										<i class="form-group__bar" ></i>
+									</div>
+								</div>
+							</div>
+<div class="col-sm-3 col-xs-12 p-2 stage_craftmyapp_viewcontainer">
+								<div>
+									<div class="form-group form-group--float-above my-3" > 
+										<label for="stage">@Resource.material_stage</label><br>
+										<span class="auto_cls_stage"></span>
+										<i class="form-group__bar" ></i>
+									</div>
+								</div>
+							</div>
+<div class="col-sm-3 col-xs-12 p-2 subject_craftmyapp_viewcontainer">
+								<div>
+									<div class="form-group form-group--float-above my-3" > 
+										<label for="subject">@Resource.material_subject</label><br>
+										<span class="auto_cls_subject"></span>
+										<i class="form-group__bar" ></i>
+									</div>
+								</div>
+							</div>
+<div class="col-sm-3 col-xs-12 p-2 unit_craftmyapp_viewcontainer">
+								<div>
+									<div class="form-group form-group--float-above my-3" > 
+										<label for="unit">@Resource.material_unit</label><br>
+										<span class="auto_cls_unit"></span>
+										<i class="form-group__bar" ></i>
+									</div>
+								</div>
+							</div>
+<div class="col-sm-3 col-xs-12 p-2 chapter_craftmyapp_viewcontainer">
+								<div>
+									<div class="form-group form-group--float-above my-3" > 
+										<label for="chapter">@Resource.material_chapter</label><br>
+										<span class="auto_cls_chapter"></span>
+										<i class="form-group__bar" ></i>
+									</div>
+								</div>
+							</div>
+<div class="col-sm-3 col-xs-12 p-2 lessoninfo_craftmyapp_viewcontainer">
+								<div>
+									<div class="form-group form-group--float-above my-3" > 
+										<label for="lessoninfo">@Resource.material_lessoninfo</label><br>
+										<span class="auto_cls_lessoninfo"></span>
+										<i class="form-group__bar" ></i>
+									</div>
+								</div>
+							</div>
+<div class="col-sm-3 col-xs-12 p-2 lessoncontent_craftmyapp_viewcontainer">
+								<div>
+									<div class="form-group form-group--float-above my-3" > 
+										<label for="lessoncontent">@Resource.material_lessoncontent</label><br>
+										<span class="auto_cls_lessoncontent"></span>
+										<i class="form-group__bar" ></i>
+									</div>
+								</div>
+							</div>
+
+
+								</div>
+							</div>
+					</div>
+				</div><!--form_group_div_block-->
+			 
+ 
+				<div class="col-sm-12 col-xs-12 mt-3 GeneratedScriptInfo_craftmyapp_container"><!--form_group_div_block-->
+					<div class="card card-blue card-section cma_section_band list_card_section list_card_tablet">
+							<div class="card-head">
+								<header>@Resource.generatedscriptinfo</header>
+							</div>
+							<div class="card-body card-container-Padding-NoShadow">
+								<div class="row">
+										<div class="col-sm-3 col-xs-12 p-2 slidescript_craftmyapp_viewcontainer">
+								<div>
+									<div class="form-group form-group--float-above my-3" > 
+										<label for="slidescript">@Resource.material_slidescript</label><br>
+										<span class="auto_cls_slidescript"></span>
+										<i class="form-group__bar" ></i>
+									</div>
+								</div>
+							</div>
+<div class="col-sm-3 col-xs-12 p-2 humanizedscript_craftmyapp_viewcontainer">
+								<div>
+									<div class="form-group form-group--float-above my-3" > 
+										<label for="humanizedscript">@Resource.material_humanizedscript</label><br>
+										<span class="auto_cls_humanizedscript"></span>
+										<i class="form-group__bar" ></i>
+									</div>
+								</div>
+							</div>
+
+
+								</div>
+							</div>
+					</div>
+				</div><!--form_group_div_block-->
+			 
+ 
+				<div class="col-sm-12 col-xs-12 mt-3 Content_craftmyapp_container"><!--form_group_div_block-->
+					<div class="card card-blue card-section cma_section_band list_card_section list_card_tablet">
+							<div class="card-head">
+								<header>@Resource.content</header>
+							</div>
+							<div class="card-body card-container-Padding-NoShadow">
+								<div class="row">
+										<div class="col-sm-3 col-xs-12 p-2 genimage_craftmyapp_viewcontainer">
+								<div>
+									<div class="form-group form-group--float-above my-3" > 
+										<label for="genimage">@Resource.material_genimage</label><br>
+										<span class="auto_cls_genimage"></span>
+										<i class="form-group__bar" ></i>
+									</div>
+								</div>
+							</div>
+<div class="col-sm-3 col-xs-12 p-2 audio_craftmyapp_viewcontainer">
+								<div>
+									<div class="form-group form-group--float-above my-3" > 
+										<label for="audio">@Resource.material_audio</label><br>
+										<span class="auto_cls_audio"></span>
+										<i class="form-group__bar" ></i>
+									</div>
+								</div>
+							</div>
+<div class="col-sm-3 col-xs-12 p-2 video_craftmyapp_viewcontainer">
+								<div>
+									<div class="form-group form-group--float-above my-3" > 
+										<label for="video">@Resource.material_video</label><br>
+										<span class="auto_cls_video"></span>
+										<i class="form-group__bar" ></i>
+									</div>
+								</div>
+							</div>
+
+
+								</div>
+							</div>
+					</div>
+				</div><!--form_group_div_block-->
+			 
+
+											 
+											 
+                            </div>
+                         </div>
+						 <div class="row">
+					            <div class="col-sm-12 col-xs-12">
+					             
+                                 <button type="button" onclick="window.history.back()" class="btn btn-secondary cma_cancel_button cma_back_button waves-effect">@Resource.back</button>            
+
+					            </div>
+					        </div>					
+  
+                    </div>
+					
+                    <link href="~/components/jquery-colorbox/colorbox.css" rel="stylesheet" />
+                    <script src="~/components/jquery-colorbox/jquery.colorbox.js"></script>
+                    <link href="~/css/GallaryContent/style.css" rel="stylesheet" />
+                    <link href="~/components/starrr/starrr.css" rel="stylesheet" />
+					 
+					 <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.9.2/html2pdf.bundle.min.js"></script>
+					<script type="text/javascript">
+                     function download() {
+                            const element = document.getElementById('cma_printableArea');
+
+                            const elementsToHide = document.querySelectorAll('.show-on-pdf');
+
+                            // Hide the elements
+                            elementsToHide.forEach(function (el) {
+                            el.style.display = '';
+                            });
+
+                            html2pdf()
+                            .from(element)
+                            .save('Material.pdf')
+                            .then(function () {
+                            // Show the hidden elements after generating PDF
+                            elementsToHide.forEach(function (el) {
+                            el.style.display = 'none';
+                            });
+                            });
+                    }
+
+                    function fill_Material_view_data(){
+
+                       var  Materialid = getUrlVars()["Materialid"];
+                                            $("#viewDetails_Auto").show()
+											$(".auto_checker_action").hide()
+                                                $.ajax({
+												url: '@Url.Action("getById_allinfo_Material")',
+												dataType: 'json',
+												data:{Materialid: Materialid },
+												success: function(data) {
+
+												var obj=eval(data[0]);
+													for (var key in obj) {
+													
+                                                            
+															$(".auto_cls_"+key).html(obj[key]|| '-');
+														 	
+															if(key=='genimage'){
+																			$('.auto_cls_genimage').empty()
+                                                                            if(obj[key] !=null)  {            
+                                                                          
+                                                                            var uploaded_genimage = obj[key].split('|');
+                                                                            var iterate = 0;
+                                                                            for (var i = 0; i < uploaded_genimage.length; i++) {
+
+
+	                                                                            if (uploaded_genimage[i] != "") {
+		                                                                            iterate = iterate + 1;
+		                                                                            if (iterate == 1)
+			                                                                            $('.auto_cls_genimage').append('<a href=' + uploaded_genimage[i] + ' class="imggenimage auto_clr_genimage"><img  src=' + uploaded_genimage[i] + ' width="100px" alt="img"/></a>')
+		                                                                            else
+
+			                                                                            $('.auto_cls_genimage').append('<div style="display:none"> <a href=' + uploaded_genimage[i] + ' class="imggenimage auto_clr_genimage"><img  src=' + uploaded_genimage[i] + ' width="100px" alt="img"/></a></div>')
+		 
+	                                                                            }
+
+
+                                                                            }
+
+                                                                            $('body').on('click', 'a.imggenimage', function (e) {
+                                                                            e.preventDefault();
+                                                                            $('.imggenimage').colorbox({ rel: '.imggenimage', width: "90%", height: "80%" });
+                                                                            $.colorbox({ open: true });
+                                                                            });
+
+
+
+
+                                                                                    }
+
+
+																	}
+if(key=='audio'){
+																			$('.auto_cls_audio').empty()
+                                                                            if(obj[key] !=null)  {            
+ 
+                                                                            var uploaded_audio = obj[key].split('|');
+                                                                            var iterate = 0;
+                                                                            for (var i = 0; i < uploaded_audio.length; i++) {
+
+
+	                                                                            if (uploaded_audio[i] != "") {
+		                                                                            iterate = iterate + 1;
+		                                                                                $('.auto_cls_audio').append('</br><audio controls><source src=' + uploaded_audio[i] + ' width="100px">Your browser does not support the audio tag.</audio>')
+		                                                                             
+	                                                                            }
+
+
+                                                                            }
+                                                                           }
+
+
+																	}
+if(key=='video'){
+																			$('.auto_cls_video').empty()
+                                                                            if(obj[key] !=null)  {            
+  
+                                                                            var uploaded_video = obj[key].split('|');
+                                                                            var iterate = 0;
+                                                                            for (var i = 0; i < uploaded_video.length; i++) {
+
+
+	                                                                            if (uploaded_video[i] != "") {
+		                                                                            iterate = iterate + 1;
+		                                                                                 $('.auto_cls_video').append('<a href=' + uploaded_video[i] + ' class="video filedisplay"><i class="fa fa-file"></i></a>')
+		                                                                    
+	                                                                            }
+
+
+                                                                            }
+
+ 
+                                                                          }
+
+
+																	}
+
+
+                                                            
+
+													}
+
+                                                    
+												}
+
+												})
+
+                   }
+                   
+
+					$(document).ready(function () {
+
+
+					fill_Material_view_data()
+
+
+					/*var Actions=getAutho("Material","list")
+					if(Actions == undefined){
+					window.location = "@Url.Action("RoleAuthorizationFailed", "users")"
+					}*/
+
+
+
+
+					});
+					 
+					</script>
+
+                    
+                    <script type="text/javascript">
+                        
+                        $(document).ready(function () {
+                            
+                        });
+                    </script>
+                    
+                    
+					

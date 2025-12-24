@@ -1,0 +1,12 @@
+{
+  "profiles": {
+    "SyllabusProWebApi": {
+      "commandName": "Project",
+      "launchBrowser": true,
+      "environmentVariables": {
+        "ASPNETCORE_ENVIRONMENT": "Development"
+      },
+      "applicationUrl": "https://localhost:57830;http://localhost:57832"
+    }
+  }
+}

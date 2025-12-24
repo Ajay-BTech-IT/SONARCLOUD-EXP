@@ -1,0 +1,467 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+    <xsd:import namespace="http://www.w3.org/XML/1998/namespace" />
+    <xsd:element name="root" msdata:IsDataSet="true">
+      <xsd:complexType>
+        <xsd:choice maxOccurs="unbounded">
+          <xsd:element name="metadata">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" />
+              </xsd:sequence>
+              <xsd:attribute name="name" use="required" type="xsd:string" />
+              <xsd:attribute name="type" type="xsd:string" />
+              <xsd:attribute name="mimetype" type="xsd:string" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="assembly">
+            <xsd:complexType>
+              <xsd:attribute name="alias" type="xsd:string" />
+              <xsd:attribute name="name" type="xsd:string" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="data">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" msdata:Ordinal="1" />
+              <xsd:attribute name="type" type="xsd:string" msdata:Ordinal="3" />
+              <xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="4" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="resheader">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" />
+            </xsd:complexType>
+          </xsd:element>
+        </xsd:choice>
+      </xsd:complexType>
+    </xsd:element>
+  </xsd:schema>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader><data name="action" xml:space="preserve">
+    <value>Action</value>
+  </data><data name="addchapter" xml:space="preserve">
+    <value>Add Chapter</value>
+  </data><data name="addcourse" xml:space="preserve">
+    <value>Add Course</value>
+  </data><data name="adddepartment" xml:space="preserve">
+    <value>Add Department</value>
+  </data><data name="addlesson" xml:space="preserve">
+    <value>Add Lesson</value>
+  </data><data name="addmaterial" xml:space="preserve">
+    <value>Add Material</value>
+  </data><data name="addstage" xml:space="preserve">
+    <value>Add Stage</value>
+  </data><data name="addsubject" xml:space="preserve">
+    <value>Add Subject</value>
+  </data><data name="addunit" xml:space="preserve">
+    <value>Add Unit</value>
+  </data><data name="alerttemplates" xml:space="preserve">
+    <value>AlertTemplates</value>
+  </data><data name="alerttemplates_alertcarboncopyto" xml:space="preserve">
+    <value>Alert Carbon Copy To </value>
+  </data><data name="alerttemplates_alertcontent" xml:space="preserve">
+    <value>Alert Content</value>
+  </data><data name="alerttemplates_alertcopyto" xml:space="preserve">
+    <value>Alert Copy To</value>
+  </data><data name="alerttemplates_alertsubject" xml:space="preserve">
+    <value>Alert Subject</value>
+  </data><data name="alerttemplates_alerttype" xml:space="preserve">
+    <value>Alert Type</value>
+  </data><data name="alerttemplates_entityaction" xml:space="preserve">
+    <value>Entity Action</value>
+  </data><data name="alerttemplates_entityname" xml:space="preserve">
+    <value>Entity Name</value>
+  </data><data name="alerttemplates_sendasbatch" xml:space="preserve">
+    <value>Send as Batch?</value>
+  </data><data name="alerttemplateslist" xml:space="preserve">
+    <value>Alert Templates List</value>
+  </data><data name="alloweddevices" xml:space="preserve">
+    <value>Allowed Devices</value>
+  </data><data name="appadmin" xml:space="preserve">
+    <value>App Admin</value>
+  </data><data name="apply" xml:space="preserve">
+    <value>Apply</value>
+  </data><data name="authenticate" xml:space="preserve">
+    <value>Authenticate</value>
+  </data><data name="back" xml:space="preserve">
+    <value>Back</value>
+  </data><data name="cancel" xml:space="preserve">
+    <value>Cancel</value>
+  </data><data name="changepassword" xml:space="preserve">
+    <value>ChangePassword</value>
+  </data><data name="chapter" xml:space="preserve">
+    <value>Chapter</value>
+  </data><data name="chapter_chaptercode" xml:space="preserve">
+    <value>Chapter ID</value>
+  </data><data name="chapter_chaptername" xml:space="preserve">
+    <value>Chapter Name</value>
+  </data><data name="chapter_course" xml:space="preserve">
+    <value>Course</value>
+  </data><data name="chapter_department" xml:space="preserve">
+    <value>Department</value>
+  </data><data name="chapter_stage" xml:space="preserve">
+    <value>Stage</value>
+  </data><data name="chapter_subject" xml:space="preserve">
+    <value>Subject</value>
+  </data><data name="chapter_unitname" xml:space="preserve">
+    <value>Unit Name</value>
+  </data><data name="chapterinfo" xml:space="preserve">
+    <value>Chapter Info</value>
+  </data><data name="chapterlist" xml:space="preserve">
+    <value>Chapter List</value>
+  </data><data name="clone" xml:space="preserve">
+    <value>Clone</value>
+  </data><data name="content" xml:space="preserve">
+    <value>Content</value>
+  </data><data name="course" xml:space="preserve">
+    <value>Course</value>
+  </data><data name="course_coursecode" xml:space="preserve">
+    <value>Course Code</value>
+  </data><data name="course_coursename" xml:space="preserve">
+    <value>Course Name</value>
+  </data><data name="courselist" xml:space="preserve">
+    <value>Course List</value>
+  </data><data name="createalerttemplates" xml:space="preserve">
+    <value>Create Alert Templates</value>
+  </data><data name="createinstitution" xml:space="preserve">
+    <value>Create Institution</value>
+  </data><data name="createmaillog" xml:space="preserve">
+    <value>Create MailLog</value>
+  </data><data name="department" xml:space="preserve">
+    <value>Department</value>
+  </data><data name="department_course" xml:space="preserve">
+    <value>Course</value>
+  </data><data name="department_departmentcode" xml:space="preserve">
+    <value>Department Code</value>
+  </data><data name="department_departmenthead" xml:space="preserve">
+    <value>Department Head</value>
+  </data><data name="department_departmentname" xml:space="preserve">
+    <value>Department Name</value>
+  </data><data name="departmenthead" xml:space="preserve">
+    <value>Department Head</value>
+  </data><data name="departmentinfo" xml:space="preserve">
+    <value>Department Info</value>
+  </data><data name="departmentlist" xml:space="preserve">
+    <value>Department List</value>
+  </data><data name="detailchapter" xml:space="preserve">
+    <value>Detail Chapter</value>
+  </data><data name="detailcourse" xml:space="preserve">
+    <value>Detail Course</value>
+  </data><data name="detaildepartment" xml:space="preserve">
+    <value>Detail Department</value>
+  </data><data name="detaillesson" xml:space="preserve">
+    <value>Detail Lesson</value>
+  </data><data name="detailmaterial" xml:space="preserve">
+    <value>Detail Material</value>
+  </data><data name="detailstage" xml:space="preserve">
+    <value>Detail Stage</value>
+  </data><data name="detailsubject" xml:space="preserve">
+    <value>Detail Subject</value>
+  </data><data name="detailunit" xml:space="preserve">
+    <value>Detail Unit</value>
+  </data><data name="download" xml:space="preserve">
+    <value>Download</value>
+  </data><data name="forgotpasswordcommon" xml:space="preserve">
+    <value>Forgotten Password</value>
+  </data><data name="from" xml:space="preserve">
+    <value>From</value>
+  </data><data name="from" xml:space="preserve">
+    <value>From</value>
+  </data><data name="generatedscriptinfo" xml:space="preserve">
+    <value>Generated Script Info</value>
+  </data><data name="index" xml:space="preserve">
+    <value>Index</value>
+  </data><data name="info" xml:space="preserve">
+    <value>Info</value>
+  </data><data name="institution" xml:space="preserve">
+    <value>Institution</value>
+  </data><data name="institutionadmin" xml:space="preserve">
+    <value>Institution Admin</value>
+  </data><data name="lesson" xml:space="preserve">
+    <value>Lesson</value>
+  </data><data name="lesson_chapter" xml:space="preserve">
+    <value>Chapter</value>
+  </data><data name="lesson_course" xml:space="preserve">
+    <value>Course</value>
+  </data><data name="lesson_department" xml:space="preserve">
+    <value>Department</value>
+  </data><data name="lesson_lessoncode" xml:space="preserve">
+    <value>Lesson ID</value>
+  </data><data name="lesson_lessoncontent" xml:space="preserve">
+    <value>Lesson Content</value>
+  </data><data name="lesson_lessonname" xml:space="preserve">
+    <value>Lesson Name</value>
+  </data><data name="lesson_stage" xml:space="preserve">
+    <value>Stage</value>
+  </data><data name="lesson_subject" xml:space="preserve">
+    <value>Subject</value>
+  </data><data name="lesson_unit" xml:space="preserve">
+    <value>Unit</value>
+  </data><data name="lessoninfo" xml:space="preserve">
+    <value>Lesson Info</value>
+  </data><data name="lessonlist" xml:space="preserve">
+    <value>Lesson List</value>
+  </data><data name="listofuserprofiles" xml:space="preserve">
+    <value>List of User Profiles</value>
+  </data><data name="login" xml:space="preserve">
+    <value>Login</value>
+  </data><data name="logout" xml:space="preserve">
+    <value>Logout</value>
+  </data><data name="lookups" xml:space="preserve">
+    <value>lookups</value>
+  </data><data name="maillogs" xml:space="preserve">
+    <value>MailLogs</value>
+  </data><data name="maillogs_entityid" xml:space="preserve">
+    <value>Entity ID</value>
+  </data><data name="maillogs_entityname" xml:space="preserve">
+    <value>Entity Name</value>
+  </data><data name="maillogs_issent" xml:space="preserve">
+    <value>Is Sent ?</value>
+  </data><data name="maillogs_mailbody" xml:space="preserve">
+    <value>Mail Body</value>
+  </data><data name="maillogs_mailfor" xml:space="preserve">
+    <value>Mail For</value>
+  </data><data name="maillogs_mailsubject" xml:space="preserve">
+    <value>Mail Subject</value>
+  </data><data name="maillogs_mailto" xml:space="preserve">
+    <value>Mail To</value>
+  </data><data name="maillogslist" xml:space="preserve">
+    <value>MailLogs List</value>
+  </data><data name="manageroleauthorization" xml:space="preserve">
+    <value>Manage RoleAuthorization</value>
+  </data><data name="manageusers" xml:space="preserve">
+    <value>Manage Users</value>
+  </data><data name="material" xml:space="preserve">
+    <value>Material</value>
+  </data><data name="material_audio" xml:space="preserve">
+    <value>Audio</value>
+  </data><data name="material_chapter" xml:space="preserve">
+    <value>Chapter </value>
+  </data><data name="material_course" xml:space="preserve">
+    <value>Course</value>
+  </data><data name="material_department" xml:space="preserve">
+    <value>Department</value>
+  </data><data name="material_genimage" xml:space="preserve">
+    <value>Gen Image</value>
+  </data><data name="material_humanizedscript" xml:space="preserve">
+    <value>Humanized Script</value>
+  </data><data name="material_lessoncontent" xml:space="preserve">
+    <value>Lesson Content</value>
+  </data><data name="material_lessoninfo" xml:space="preserve">
+    <value>Lesson Content</value>
+  </data><data name="material_slidescript" xml:space="preserve">
+    <value>Slide Script</value>
+  </data><data name="material_stage" xml:space="preserve">
+    <value>Stage</value>
+  </data><data name="material_subject" xml:space="preserve">
+    <value>Subject</value>
+  </data><data name="material_unit" xml:space="preserve">
+    <value>Unit</value>
+  </data><data name="material_video" xml:space="preserve">
+    <value>Video</value>
+  </data><data name="materiallist" xml:space="preserve">
+    <value>Material List</value>
+  </data><data name="platformadmin" xml:space="preserve">
+    <value>Platform Admin</value>
+  </data><data name="print" xml:space="preserve">
+    <value>Print</value>
+  </data><data name="providertenantdisplayname" xml:space="preserve">
+    <value>Institution</value>
+  </data><data name="registerprofile" xml:space="preserve">
+    <value>Register Profile</value>
+  </data><data name="removealerttemplates" xml:space="preserve">
+    <value>Remove Alert Templates</value>
+  </data><data name="removechapter" xml:space="preserve">
+    <value>Remove Chapter</value>
+  </data><data name="removecourse" xml:space="preserve">
+    <value>Remove Course</value>
+  </data><data name="removedepartment" xml:space="preserve">
+    <value>Remove Department</value>
+  </data><data name="removeinstitution" xml:space="preserve">
+    <value>Remove Institution</value>
+  </data><data name="removelesson" xml:space="preserve">
+    <value>Remove Lesson</value>
+  </data><data name="removemaillog" xml:space="preserve">
+    <value>Remove MailLog</value>
+  </data><data name="removematerial" xml:space="preserve">
+    <value>Remove Material</value>
+  </data><data name="removestage" xml:space="preserve">
+    <value>Remove Stage</value>
+  </data><data name="removesubject" xml:space="preserve">
+    <value>Remove Subject</value>
+  </data><data name="removeunit" xml:space="preserve">
+    <value>Remove Unit</value>
+  </data><data name="roles" xml:space="preserve">
+    <value>roles</value>
+  </data><data name="roles_parentname" xml:space="preserve">
+    <value>Parent Name</value>
+  </data><data name="roles_rolegroupname" xml:space="preserve">
+    <value>Role Group Name</value>
+  </data><data name="roles_rolehierarchynumber" xml:space="preserve">
+    <value>Role Hierarchy Number</value>
+  </data><data name="roles_rolename" xml:space="preserve">
+    <value>Role Name</value>
+  </data><data name="save" xml:space="preserve">
+    <value>Save</value>
+  </data><data name="savedraft" xml:space="preserve">
+    <value>Save Draft</value>
+  </data><data name="settings" xml:space="preserve">
+    <value>Settings</value>
+  </data><data name="setupinstitution" xml:space="preserve">
+    <value>Setup Institution</value>
+  </data><data name="setupinstitutionusers" xml:space="preserve">
+    <value>Setup Institution Users</value>
+  </data><data name="stage" xml:space="preserve">
+    <value>Stage</value>
+  </data><data name="stage_course" xml:space="preserve">
+    <value>Course</value>
+  </data><data name="stage_department" xml:space="preserve">
+    <value>Department</value>
+  </data><data name="stage_levelid" xml:space="preserve">
+    <value>Level ID</value>
+  </data><data name="stage_leveltype" xml:space="preserve">
+    <value>Level Type</value>
+  </data><data name="stagelist" xml:space="preserve">
+    <value>Stage List</value>
+  </data><data name="subject" xml:space="preserve">
+    <value>Subject</value>
+  </data><data name="subject_course" xml:space="preserve">
+    <value>Course</value>
+  </data><data name="subject_department" xml:space="preserve">
+    <value>Department</value>
+  </data><data name="subject_stage" xml:space="preserve">
+    <value>Stage</value>
+  </data><data name="subject_subjectcode" xml:space="preserve">
+    <value>Subject ID</value>
+  </data><data name="subject_subjectname" xml:space="preserve">
+    <value>Subject Name</value>
+  </data><data name="subjectinfo" xml:space="preserve">
+    <value>Subject Info</value>
+  </data><data name="subjectlist" xml:space="preserve">
+    <value>Subject List</value>
+  </data><data name="submit" xml:space="preserve">
+    <value>Submit</value>
+  </data><data name="suspendprofile" xml:space="preserve">
+    <value>Suspend Profile</value>
+  </data><data name="syllabus" xml:space="preserve">
+    <value>Syllabus</value>
+  </data><data name="tenant" xml:space="preserve">
+    <value>tenant</value>
+  </data><data name="tenant_emailid" xml:space="preserve">
+    <value>Email ID</value>
+  </data><data name="tenant_firstname" xml:space="preserve">
+    <value>First Name</value>
+  </data><data name="tenant_lastname" xml:space="preserve">
+    <value>Last Name</value>
+  </data><data name="tenant_mobilenumber" xml:space="preserve">
+    <value>Mobile Number</value>
+  </data><data name="tenant_passwordkey" xml:space="preserve">
+    <value>passwordkey</value>
+  </data><data name="tenant_username" xml:space="preserve">
+    <value>username</value>
+  </data><data name="tenant_userpassword" xml:space="preserve">
+    <value>User Password</value>
+  </data><data name="tenant_userrole" xml:space="preserve">
+    <value>userrole</value>
+  </data><data name="tenantdisplayname" xml:space="preserve">
+    <value>Institution</value>
+  </data><data name="to" xml:space="preserve">
+    <value>To</value>
+  </data><data name="unit" xml:space="preserve">
+    <value>Unit</value>
+  </data><data name="unit_course" xml:space="preserve">
+    <value>Course</value>
+  </data><data name="unit_department" xml:space="preserve">
+    <value>Department</value>
+  </data><data name="unit_stage" xml:space="preserve">
+    <value>Stage</value>
+  </data><data name="unit_subject" xml:space="preserve">
+    <value>Subject</value>
+  </data><data name="unit_unitcode" xml:space="preserve">
+    <value>Unit ID</value>
+  </data><data name="unit_unitname" xml:space="preserve">
+    <value>Unit Name</value>
+  </data><data name="unitinfo" xml:space="preserve">
+    <value>Unit Info</value>
+  </data><data name="unitlist" xml:space="preserve">
+    <value>Unit List</value>
+  </data><data name="updatealerttemplates" xml:space="preserve">
+    <value>Update Alert Templates</value>
+  </data><data name="updatechapter" xml:space="preserve">
+    <value>Update Chapter</value>
+  </data><data name="updatecourse" xml:space="preserve">
+    <value>Update Course</value>
+  </data><data name="updatedepartment" xml:space="preserve">
+    <value>Update Department</value>
+  </data><data name="updateinstitution" xml:space="preserve">
+    <value>Update Institution</value>
+  </data><data name="updatelesson" xml:space="preserve">
+    <value>Update Lesson</value>
+  </data><data name="updatemaillog" xml:space="preserve">
+    <value>Update MailLog</value>
+  </data><data name="updatematerial" xml:space="preserve">
+    <value>Update Material</value>
+  </data><data name="updateprofile" xml:space="preserve">
+    <value>Update Profile</value>
+  </data><data name="updatestage" xml:space="preserve">
+    <value>Update Stage</value>
+  </data><data name="updatesubject" xml:space="preserve">
+    <value>Update Subject</value>
+  </data><data name="updateunit" xml:space="preserve">
+    <value>Update Unit</value>
+  </data><data name="users" xml:space="preserve">
+    <value>users</value>
+  </data><data name="users_alloweddevices_deviceid" xml:space="preserve">
+    <value>Device ID</value>
+  </data><data name="users_alloweddevices_devicename" xml:space="preserve">
+    <value>Device Name</value>
+  </data><data name="users_alloweddevices_notificationid" xml:space="preserve">
+    <value>Notification ID</value>
+  </data><data name="users_emailid" xml:space="preserve">
+    <value>Email ID</value>
+  </data><data name="users_firstname" xml:space="preserve">
+    <value>First Name</value>
+  </data><data name="users_lastname" xml:space="preserve">
+    <value>Last Name</value>
+  </data><data name="users_mobilenumber" xml:space="preserve">
+    <value>Mobile Number</value>
+  </data><data name="users_passwordkey" xml:space="preserve">
+    <value>Password Key</value>
+  </data><data name="users_profilepicture" xml:space="preserve">
+    <value>Profile Picture</value>
+  </data><data name="users_username" xml:space="preserve">
+    <value>UserName</value>
+  </data><data name="users_userpassword" xml:space="preserve">
+    <value>User Password</value>
+  </data><data name="users_userrole" xml:space="preserve">
+    <value>User Role</value>
+  </data><data name="viewdetailsofinstitution" xml:space="preserve">
+    <value>ViewDetails of Institution</value>
+  </data><data name="viewdraft" xml:space="preserve">
+    <value>ViewDraft</value>
+  </data><data name="viewdraftlist" xml:space="preserve">
+    <value>ViewDraftList</value>
+  </data><data name="viewlistofinstitution" xml:space="preserve">
+    <value>View List of Institution</value>
+  </data><data name="yearinfo" xml:space="preserve">
+    <value>Year Info</value>
+  </data></root>

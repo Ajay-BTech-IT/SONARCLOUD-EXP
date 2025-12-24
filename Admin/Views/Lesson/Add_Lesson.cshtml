@@ -1,0 +1,1138 @@
+
+			<!-- This code generated from tDev Powered by Mahat, Build Number :#2024-01-001(Updated on 06-01-2024 12:57PM) on 7/16/2025 10:31:43 AM -->
+			@using Microsoft.AspNetCore.Http
+			@inject IHttpContextAccessor HttpContextAccessor
+            @using Admin;
+			@model SyllabusPro.Models.LessonModel
+			@{
+			ViewData["Title"] = @Resource.addlesson;
+
+			Layout = "~/Views/Shared/_Layout.cshtml";
+			
+			}
+
+			@using(Html.BeginForm("Add_Lesson", "Lesson", FormMethod.Post, new { enctype="multipart/form-data", @id = "formId"}))
+			{
+
+			<div class="card card-block contCard"><!--Form_Main_Card-->
+				<div class="mobileHeader"><!--form_card_header-->
+					<div class="row">
+						<div class="col-sm-12 col-xs-12">
+							<h4 class="formHdr">@Resource.addlesson</h4>
+						</div>
+					</div>
+				</div><!--form_card_header-->
+				<!--form_error_display-->
+				@if(ViewData["message"] != null)
+				{
+				<div class="row">
+				<div class="col-sm-12 col-xs-12">
+				<div class="alert alert-danger alert-dismissible ">
+				<button type="button" class="close" data-dismiss="alert" aria-label="Close">
+				<span aria-hidden="true">x</span>
+				</button>
+				Info :  @ViewData["message"]
+				</div>
+				</div>
+				</div>
+				}
+				
+				
+				 
+				
+				<!--form_error_display-->
+				<div class=""><!--form_inner_card-->
+					<div class="card-block"><!--form_inner_card_block-->
+					    @Html.HiddenFor(m => m.Lessonid)
+                            
+						 
+
+						
+						<div class="row"><!--field_container_row-->
+							<!--fieldsStartsHere-->
+						       <div class="col-sm-3 col-xs-12 p-2 tenantSection">
+						<div>
+						<div class="form-group form-group--float-above my-3" > 
+						<label for="tenantid" class="tenant_display tenant_label">@Resource.tenantdisplayname</label>
+						<select name="tenantid" id="tenantid" class="form-control tenant_display">
+						</select>
+						<i class="form-group__bar"></i>
+						</div>
+						
+						<div id="tenantid-error" class="help-block" style="display: none" role="alert"></div>
+						</div>
+						</div>		
+								 
+				<div class="col-sm-12 col-xs-12 mt-3 LessonInfo_craftmyapp_container"><!--form_group_div_block-->
+					<div class="card card-blue card-section cma_section_band list_card_section list_card_tablet">
+							<div class="card-head">
+								<header>@Resource.lessoninfo</header>
+							</div>
+							<div class="card-body card-container-Padding-NoShadow">
+								<div class="row">
+										<div class="col-sm-3 col-xs-12 p-2 course_craftmyapp_container">
+								<div>
+									<div class="form-group form-group--float-above my-3" > 
+										<label for="course">@Resource.lesson_course <b class="iconRed">*</b></label>
+										<select name="course" id="course" class="form-control  required"></select>
+
+									</div>
+									@Html.ValidationMessageFor(model => model.course)
+									<div id="course-error" class="help-block" style="display: none" role="alert"></div>
+								</div>
+							</div>
+<div class="col-sm-3 col-xs-12 p-2 department_craftmyapp_container">
+								<div>
+									<div class="form-group form-group--float-above my-3" > 
+										<label for="department">@Resource.lesson_department <b class="iconRed">*</b></label>
+										<select name="department" id="department" class="form-control  required"></select>
+
+									</div>
+									@Html.ValidationMessageFor(model => model.department)
+									<div id="department-error" class="help-block" style="display: none" role="alert"></div>
+								</div>
+							</div>
+<div class="col-sm-3 col-xs-12 p-2 stage_craftmyapp_container">
+								<div>
+									<div class="form-group form-group--float-above my-3" > 
+										<label for="stage">@Resource.lesson_stage <b class="iconRed">*</b></label>
+										<select name="stage" id="stage" class="form-control  required"></select>
+
+									</div>
+									@Html.ValidationMessageFor(model => model.stage)
+									<div id="stage-error" class="help-block" style="display: none" role="alert"></div>
+								</div>
+							</div>
+<div class="col-sm-3 col-xs-12 p-2 subject_craftmyapp_container">
+								<div>
+									<div class="form-group form-group--float-above my-3" > 
+										<label for="subject">@Resource.lesson_subject <b class="iconRed">*</b></label>
+										<select name="subject" id="subject" class="form-control  required"></select>
+
+									</div>
+									@Html.ValidationMessageFor(model => model.subject)
+									<div id="subject-error" class="help-block" style="display: none" role="alert"></div>
+								</div>
+							</div>
+<div class="col-sm-3 col-xs-12 p-2 unit_craftmyapp_container">
+								<div>
+									<div class="form-group form-group--float-above my-3" > 
+										<label for="unit">@Resource.lesson_unit <b class="iconRed">*</b></label>
+										<select name="unit" id="unit" class="form-control  required"></select>
+
+									</div>
+									@Html.ValidationMessageFor(model => model.unit)
+									<div id="unit-error" class="help-block" style="display: none" role="alert"></div>
+								</div>
+							</div>
+<div class="col-sm-3 col-xs-12 p-2 chapter_craftmyapp_container">
+								<div>
+									<div class="form-group form-group--float-above my-3" > 
+										<label for="chapter">@Resource.lesson_chapter <b class="iconRed">*</b></label>
+										<select name="chapter" id="chapter" class="form-control  required"></select>
+
+									</div>
+									@Html.ValidationMessageFor(model => model.chapter)
+									<div id="chapter-error" class="help-block" style="display: none" role="alert"></div>
+								</div>
+							</div>
+<div class="col-sm-3 col-xs-12 p-2 lessoncode_craftmyapp_container">
+						<div>
+							<div class="form-group" > 
+								<label for="lessoncode">@Resource.lesson_lessoncode <b class="iconRed">*</b></label>
+                                @Html.TextBoxFor(m => m.lessoncode, new {@type="text",@maxlength="128", @class = "form-control form-control-lg mahat_transliterate required" })
+
+							     @Html.ValidationMessageFor(model => model.lessoncode)
+							</div>
+						</div>
+					</div>
+<div class="col-sm-3 col-xs-12 p-2 lessonname_craftmyapp_container">
+						<div>
+							<div class="form-group" > 
+								<label for="lessonname">@Resource.lesson_lessonname <b class="iconRed">*</b></label>
+                                @Html.TextBoxFor(m => m.lessonname, new {@type="text",@maxlength="128", @class = "form-control form-control-lg mahat_transliterate required" })
+
+							     @Html.ValidationMessageFor(model => model.lessonname)
+							</div>
+						</div>
+					</div>
+<div class="col-sm-12 col-xs-12 p-2 lessoncontent_craftmyapp_container">
+								<div>
+									<div class="form-group form-group--float-above my-3" > 
+										<label for="lessoncontent">@Resource.lesson_lessoncontent <b class="iconRed">*</b></label>
+										@Html.TextAreaFor(m => m.lessoncontent, new {@minlength="0",@maxlength="5000", @class = "form-control form-control-lg mahat_transliterate required" })
+
+										<i class="form-group__bar" ></i>
+									</div>
+									@Html.ValidationMessageFor(model => model.lessoncontent)
+									<div id="lessoncontent-error" class="help-block" style="display: none" role="alert"></div>
+								</div>
+							</div>
+
+
+								</div>
+							</div>
+					</div>
+				</div><!--form_group_div_block-->
+			 
+
+
+							<!--fieldsEndsHere-->	
+						</div><!--field_container_row-->
+
+
+						<div class="card-block"><!--form_button_card_block-->
+							<button type="button" onclick="window.history.back()"  class="btn btn-secondary cma_cancel_button waves-effect">@Resource.back</button>
+							<button type="button" id="btnSubmit" class="btn cma_primary_button  cma_save_button waves-effect pull-right">@Resource.addlesson</button>
+						</div><!--form_button_card_block-->
+
+
+					</div><!--form_inner_card_block-->
+				</div><!--form_inner_card-->
+			</div><!--Form_Main_Card-->
+
+			}<!--EndFORM-->
+
+
+			
+			 <!--from_cma_script-->
+			 <script type="text/javascript">
+				$(document).ready(function () {
+
+
+				var Actions=getAutho("Lesson","create")
+				if(Actions == undefined){
+				window.location = "@Url.Action("RoleAuthorizationFailed", "users")"
+				}
+
+
+				});
+				</script>
+			
+			
+			
+			
+			 
+@if (Model != null)
+{
+<script>
+str_tenantid = "@Model.tenantid"
+</script>
+}
+<script>
+
+$(document).ready(function () {
+if("@Context.Session.GetString("SyllabusProshowtenant")" =="Y")
+ {
+$.ajax({
+url: '@Url.Action("get_project_tenant","tenant")',
+dataType: 'json',
+data:{"tenantid": str_tenantid },
+success: function(data) {
+if (data.length > 0) {
+    data = data.filter(item => item.firstname !== null);
+    data.sort((a, b) =>
+    String(a.firstname).toLowerCase().localeCompare(String(b.firstname).toLowerCase()) 
+    );
+}
+
+
+var ddltarget = "#tenantid"
+$(ddltarget).empty();
+$(ddltarget).append("<option value=''>Choose</option>") 
+$.each(data, function(index, optionDataInner) {
+
+
+
+if(str_tenantid == optionDataInner.tenantid)
+{
+$(ddltarget).append("<option selected value='" + optionDataInner.tenantid + "'>" + optionDataInner.firstname + "</option>")
+}else{
+$(ddltarget).append("<option value='" + optionDataInner.tenantid + "'>" + optionDataInner.firstname + "</option>")
+};
+});
+$(ddltarget).select2()
+},
+error: function(jqXHR, textStatus, errorThrown) {
+if (JSON.stringify(jqXHR.responseText) == "\"API Authorization failed\"")
+{
+swal({
+title: 'Failed!',
+text: jqXHR.responseText,
+type: 'error',
+buttonsStyling: false,
+confirmButtonClass: 'btn btn-primary',
+allowOutsideClick: false
+}).then(function() {
+window.location = "@Url.Action("AuthorizationFailed", "users")"
+}) 
+}
+else
+{
+swal({
+title: 'Contact Administrator !',
+text: jqXHR.responseText,
+type: 'error',
+buttonsStyling: false,
+confirmButtonClass: 'btn btn-primary'
+}) 
+}
+}
+})
+}else
+{
+
+	$(".tenant_display").hide()
+}
+});
+</script>
+			
+			<script>
+            
+			
+			
+			</script>
+			
+  
+ 
+                            <script>
+                            var posturl='';
+                            </script>
+
+                             @if (Model == null)
+                             {
+	                             <script>
+                                posturl = '@Url.Action("Add_Lesson")';
+	                            </script>
+                            }else{
+	   
+	                                <script>
+                                                   posturl = '@Url.Action("Update_Lesson")';
+			 
+						                                  </script>    			              
+                              
+	 
+							                            ViewData["Title"] = @Resource.updatelesson;
+						                                 <script>
+                   
+					                                 $("#btnSubmit").html("@Resource.updatelesson")
+						                                  </script>    
+ 
+ 
+                            }
+
+<script>
+$(document).ready(function () {
+	
+	
+           
+                $.validator.addMethod("invalidphone", function (value, element) {
+                if (value == 'invalid') {
+                return false;
+                }
+                return true;
+                }, "Please enter valid value");
+
+                                        $('#formId').validate({
+                                        ignore: ":hidden:not(.invalidphone)",
+                                        highlight: function(element) {
+                                        $(element).closest('.form-group').addClass('has-error');
+                                        $(element).closest('.form-group').removeClass('has-success');
+                                        $(element).addClass('form-control-error');
+                                        $(element).removeClass('form-control-success');
+                                        },
+                                        unhighlight: function(element) {
+                                        $(element).closest('.form-group').removeClass('has-error');
+                                        $(element).closest('.form-group').addClass('has-success');
+                                        $(element).addClass('form-control-success');
+                                        $(element).removeClass('form-control-error');
+                                        },
+                                        errorElement: 'span',
+                                        errorClass: 'help-block',
+                                        errorPlacement: function (error, element) {
+                                                    if (element.hasClass("invalidphone")) {
+                                                        error.addClass("invalidphoneerror");
+                                                        error.insertAfter(element);
+                                                    } else {
+                                                        error.insertAfter(element);
+                                                    }
+                                                }
+                                        });
+ 	 
+var validator = $("#formId").validate({ /* settings */ });
+ 
+$("#btnSubmit").click(function(){
+ 
+ 
+ 
+
+ 
+ 
+
+if ($("#formId").valid()){
+ $(".page-loader").show()
+ 
+ var form = $('#formId')[0];
+ var formdata = new FormData(form);
+
+ 
+
+ 
+ 
+ 
+ 
+
+ 
+$.ajax({
+url: posturl,
+type:'POST',
+enctype: 'multipart/form-data',
+processData: false,   
+contentType: false,
+cache: false,
+data: formdata,
+success: function(data) {
+  
+  $(".page-loader").hide();
+ if(data=="Success"){
+ $(".page-loader").hide();
+
+ 	var Actions_=getAutho("Lesson","list")
+	if(Actions_ !=  undefined)
+	{
+		var list_URL = "@Url.Action("entry.viewname", "Lesson")"
+		                                                                list_URL = list_URL.replace("entry.viewname", Actions_.actionmethodname);
+		                                                                window.location=list_URL;
+	 
+	}
+   
+ }
+    else {
+                                $(".page-loader").hide();
+                                swal({
+                                    title: "Error !!",
+                                    text: data,
+
+                                    type: "error",
+                                    showCancelButton: false,
+                                    confirmButtonText: "OK",
+                                })
+
+
+                            }
+
+ 
+},
+	error: function(jqXHR, textStatus, errorThrown) {
+	if (JSON.stringify(jqXHR.responseText) == "\"API Authorization failed\"")
+	{
+	swal({
+	title: 'Failed!',
+	text: jqXHR.responseText,
+	type: 'error',
+	buttonsStyling: false,
+	confirmButtonClass: 'btn btn-primary',
+	allowOutsideClick: false
+	}).then(function() {
+	window.location = "@Url.Action("AuthorizationFailed", "users")"
+	}) 
+	}
+	else
+	{
+	swal({
+	title: 'Contact Administrator !',
+	text: jqXHR.responseText,
+	type: 'error',
+	buttonsStyling: false,
+	confirmButtonClass: 'btn btn-primary'
+	}) 
+	}
+	}
+})
+
+
+
+
+}else{
+validator.focusInvalid();
+swal({
+title: 'Validation Failed !',
+text: "Please check your entry",
+type: 'error',
+buttonsStyling: false,
+confirmButtonClass: 'btn btn-primary'
+ })
+}
+})
+})
+
+
+</script>
+
+			
+			
+            
+            
+
+			 
+             
+                
+
+
+			 <!--to_cma_script-->
+			
+
+<script>
+var strcourse;
+</script>
+    @if (Model != null)
+    {
+        if(Model.course != null && Model.course.ToString() != "")
+        {
+        <script>
+             strcourse="@Model.course"
+        </script>
+        }
+    }
+<script>
+function lookup_Lesson_course(tenantid) {
+
+var sendFilterData = {
+	"tenantid":tenantid
+}
+
+$.ajax({
+url: '@Url.Action("lookup_Lesson_course")',
+dataType: 'json',
+data: sendFilterData,
+success: function(data) {
+
+        if (data.length > 0) {
+            data = data.filter(item => item.coursename !== null);
+            data.sort((a, b) =>
+	            String(a.coursename).toLowerCase().localeCompare(String(b.coursename).toLowerCase()) 
+            );
+        }
+       var ddltarget_course="#course"
+	    $(ddltarget_course).empty();
+		
+		$(ddltarget_course).append("<option value=''>Choose</option>");
+
+
+		
+
+		$.each(data, function(index, optionDataInner) {
+
+				    if(strcourse== optionDataInner.Courseid)
+					$(ddltarget_course).append('<option selected value="' + optionDataInner.Courseid + '">' + optionDataInner.coursename+ '</option>')
+					else
+					$(ddltarget_course).append('<option  value="' + optionDataInner.Courseid+ '">' + optionDataInner.coursename+ '</option>')
+					$(ddltarget_course).trigger("change")	 		
+
+
+		});
+
+		
+
+	
+},
+error: function(jqXHR, textStatus, errorThrown) {
+if (JSON.stringify(jqXHR.responseText) == "\"API Authorization failed\"")
+{
+swal({
+title: 'Failed!',
+text: jqXHR.responseText,
+type: 'error',
+buttonsStyling: false,
+confirmButtonClass: 'btn btn-primary',
+allowOutsideClick: false
+}).then(function() {
+window.location = "@Url.Action("AuthorizationFailed", "users")"
+}) 
+}
+else
+{
+swal({
+title: 'Contact Administrator !',
+text: jqXHR.responseText,
+type: 'error',
+buttonsStyling: false,
+confirmButtonClass: 'btn btn-primary'
+}) 
+}
+}
+})
+
+}
+</script>
+<script>
+						$(document).ready(function(){
+
+							lookup_Lesson_course(str_tenantid)
+							
+
+
+						})
+						
+						</script>
+
+
+<script>
+var strdepartment;
+</script>
+    @if (Model != null)
+    {
+        if(Model.department != null && Model.department.ToString() != "")
+        {
+        <script>
+             strdepartment="@Model.department"
+        </script>
+        }
+    }
+<script>
+function lookup_Lesson_department(tenantid,course) {
+
+var sendFilterData = {
+	"tenantid":tenantid,
+"course":course
+}
+
+$.ajax({
+url: '@Url.Action("lookup_Lesson_department")',
+dataType: 'json',
+data: sendFilterData,
+success: function(data) {
+
+        if (data.length > 0) {
+            data = data.filter(item => item.departmentname !== null);
+            data.sort((a, b) =>
+	            String(a.departmentname).toLowerCase().localeCompare(String(b.departmentname).toLowerCase()) 
+            );
+        }
+       var ddltarget_department="#department"
+	    $(ddltarget_department).empty();
+		
+		$(ddltarget_department).append("<option value=''>Choose</option>");
+
+
+		
+
+		$.each(data, function(index, optionDataInner) {
+
+				    if(strdepartment== optionDataInner.Departmentid)
+					$(ddltarget_department).append('<option selected value="' + optionDataInner.Departmentid + '">' + optionDataInner.departmentname+ '</option>')
+					else
+					$(ddltarget_department).append('<option  value="' + optionDataInner.Departmentid+ '">' + optionDataInner.departmentname+ '</option>')
+					$(ddltarget_department).trigger("change")	 		
+
+
+		});
+
+		
+
+	
+},
+error: function(jqXHR, textStatus, errorThrown) {
+if (JSON.stringify(jqXHR.responseText) == "\"API Authorization failed\"")
+{
+swal({
+title: 'Failed!',
+text: jqXHR.responseText,
+type: 'error',
+buttonsStyling: false,
+confirmButtonClass: 'btn btn-primary',
+allowOutsideClick: false
+}).then(function() {
+window.location = "@Url.Action("AuthorizationFailed", "users")"
+}) 
+}
+else
+{
+swal({
+title: 'Contact Administrator !',
+text: jqXHR.responseText,
+type: 'error',
+buttonsStyling: false,
+confirmButtonClass: 'btn btn-primary'
+}) 
+}
+}
+})
+
+}
+</script>
+<script>
+						$(document).ready(function(){
+
+							lookup_Lesson_department(str_tenantid,strcourse)
+							$("#course").change(function(){
+									 
+                                         
+									  
+									 
+									    lookup_Lesson_department($("#tenantid").val(),$("#course").val()) 
+                                       
+							       
+
+
+							        })
+
+
+						})
+						
+						</script>
+
+
+<script>
+var strstage;
+</script>
+    @if (Model != null)
+    {
+        if(Model.stage != null && Model.stage.ToString() != "")
+        {
+        <script>
+             strstage="@Model.stage"
+        </script>
+        }
+    }
+<script>
+function lookup_Lesson_stage(tenantid,course,department) {
+
+var sendFilterData = {
+	"tenantid":tenantid,
+"course":course,
+"department":department
+}
+
+$.ajax({
+url: '@Url.Action("lookup_Lesson_stage")',
+dataType: 'json',
+data: sendFilterData,
+success: function(data) {
+
+        if (data.length > 0) {
+            data = data.filter(item => item.leveltype !== null);
+            data.sort((a, b) =>
+	            String(a.leveltype).toLowerCase().localeCompare(String(b.leveltype).toLowerCase()) 
+            );
+        }
+       var ddltarget_stage="#stage"
+	    $(ddltarget_stage).empty();
+		
+		$(ddltarget_stage).append("<option value=''>Choose</option>");
+
+
+		
+
+		$.each(data, function(index, optionDataInner) {
+
+				    if(strstage== optionDataInner.Stageid)
+					$(ddltarget_stage).append('<option selected value="' + optionDataInner.Stageid + '">' + optionDataInner.leveltype+ '</option>')
+					else
+					$(ddltarget_stage).append('<option  value="' + optionDataInner.Stageid+ '">' + optionDataInner.leveltype+ '</option>')
+					$(ddltarget_stage).trigger("change")	 		
+
+
+		});
+
+		
+
+	
+},
+error: function(jqXHR, textStatus, errorThrown) {
+if (JSON.stringify(jqXHR.responseText) == "\"API Authorization failed\"")
+{
+swal({
+title: 'Failed!',
+text: jqXHR.responseText,
+type: 'error',
+buttonsStyling: false,
+confirmButtonClass: 'btn btn-primary',
+allowOutsideClick: false
+}).then(function() {
+window.location = "@Url.Action("AuthorizationFailed", "users")"
+}) 
+}
+else
+{
+swal({
+title: 'Contact Administrator !',
+text: jqXHR.responseText,
+type: 'error',
+buttonsStyling: false,
+confirmButtonClass: 'btn btn-primary'
+}) 
+}
+}
+})
+
+}
+</script>
+<script>
+						$(document).ready(function(){
+
+							lookup_Lesson_stage(str_tenantid,strcourse,strdepartment)
+							$("#course,#department").change(function(){
+									 
+                                         
+									  
+									 
+									    lookup_Lesson_stage($("#tenantid").val(),$("#course").val(),$("#department").val()) 
+                                       
+							       
+
+
+							        })
+
+
+						})
+						
+						</script>
+
+
+<script>
+var strsubject;
+</script>
+    @if (Model != null)
+    {
+        if(Model.subject != null && Model.subject.ToString() != "")
+        {
+        <script>
+             strsubject="@Model.subject"
+        </script>
+        }
+    }
+<script>
+function lookup_Lesson_subject(tenantid,course,department,stage) {
+
+var sendFilterData = {
+	"tenantid":tenantid,
+"course":course,
+"department":department,
+"stage":stage
+}
+
+$.ajax({
+url: '@Url.Action("lookup_Lesson_subject")',
+dataType: 'json',
+data: sendFilterData,
+success: function(data) {
+
+        if (data.length > 0) {
+            data = data.filter(item => item.subjectname !== null);
+            data.sort((a, b) =>
+	            String(a.subjectname).toLowerCase().localeCompare(String(b.subjectname).toLowerCase()) 
+            );
+        }
+       var ddltarget_subject="#subject"
+	    $(ddltarget_subject).empty();
+		
+		$(ddltarget_subject).append("<option value=''>Choose</option>");
+
+
+		
+
+		$.each(data, function(index, optionDataInner) {
+
+				    if(strsubject== optionDataInner.Subjectid)
+					$(ddltarget_subject).append('<option selected value="' + optionDataInner.Subjectid + '">' + optionDataInner.subjectname+ '</option>')
+					else
+					$(ddltarget_subject).append('<option  value="' + optionDataInner.Subjectid+ '">' + optionDataInner.subjectname+ '</option>')
+					$(ddltarget_subject).trigger("change")	 		
+
+
+		});
+
+		
+
+	
+},
+error: function(jqXHR, textStatus, errorThrown) {
+if (JSON.stringify(jqXHR.responseText) == "\"API Authorization failed\"")
+{
+swal({
+title: 'Failed!',
+text: jqXHR.responseText,
+type: 'error',
+buttonsStyling: false,
+confirmButtonClass: 'btn btn-primary',
+allowOutsideClick: false
+}).then(function() {
+window.location = "@Url.Action("AuthorizationFailed", "users")"
+}) 
+}
+else
+{
+swal({
+title: 'Contact Administrator !',
+text: jqXHR.responseText,
+type: 'error',
+buttonsStyling: false,
+confirmButtonClass: 'btn btn-primary'
+}) 
+}
+}
+})
+
+}
+</script>
+<script>
+						$(document).ready(function(){
+
+							lookup_Lesson_subject(str_tenantid,strcourse,strdepartment,strstage)
+							$("#course,#department,#stage").change(function(){
+									 
+                                         
+									  
+									 
+									    lookup_Lesson_subject($("#tenantid").val(),$("#course").val(),$("#department").val(),$("#stage").val()) 
+                                       
+							       
+
+
+							        })
+
+
+						})
+						
+						</script>
+
+
+<script>
+var strunit;
+</script>
+    @if (Model != null)
+    {
+        if(Model.unit != null && Model.unit.ToString() != "")
+        {
+        <script>
+             strunit="@Model.unit"
+        </script>
+        }
+    }
+<script>
+function lookup_Lesson_unit(tenantid,course,department,stage,subject) {
+
+var sendFilterData = {
+	"tenantid":tenantid,
+"course":course,
+"department":department,
+"stage":stage,
+"subject":subject
+}
+
+$.ajax({
+url: '@Url.Action("lookup_Lesson_unit")',
+dataType: 'json',
+data: sendFilterData,
+success: function(data) {
+
+        if (data.length > 0) {
+            data = data.filter(item => item.unitname !== null);
+            data.sort((a, b) =>
+	            String(a.unitname).toLowerCase().localeCompare(String(b.unitname).toLowerCase()) 
+            );
+        }
+       var ddltarget_unit="#unit"
+	    $(ddltarget_unit).empty();
+		
+		$(ddltarget_unit).append("<option value=''>Choose</option>");
+
+
+		
+
+		$.each(data, function(index, optionDataInner) {
+
+				    if(strunit== optionDataInner.Unitid)
+					$(ddltarget_unit).append('<option selected value="' + optionDataInner.Unitid + '">' + optionDataInner.unitname+ '</option>')
+					else
+					$(ddltarget_unit).append('<option  value="' + optionDataInner.Unitid+ '">' + optionDataInner.unitname+ '</option>')
+					$(ddltarget_unit).trigger("change")	 		
+
+
+		});
+
+		
+
+	
+},
+error: function(jqXHR, textStatus, errorThrown) {
+if (JSON.stringify(jqXHR.responseText) == "\"API Authorization failed\"")
+{
+swal({
+title: 'Failed!',
+text: jqXHR.responseText,
+type: 'error',
+buttonsStyling: false,
+confirmButtonClass: 'btn btn-primary',
+allowOutsideClick: false
+}).then(function() {
+window.location = "@Url.Action("AuthorizationFailed", "users")"
+}) 
+}
+else
+{
+swal({
+title: 'Contact Administrator !',
+text: jqXHR.responseText,
+type: 'error',
+buttonsStyling: false,
+confirmButtonClass: 'btn btn-primary'
+}) 
+}
+}
+})
+
+}
+</script>
+<script>
+						$(document).ready(function(){
+
+							lookup_Lesson_unit(str_tenantid,strcourse,strdepartment,strstage,strsubject)
+							$("#course,#department,#stage,#subject").change(function(){
+									 
+                                         
+									  
+									 
+									    lookup_Lesson_unit($("#tenantid").val(),$("#course").val(),$("#department").val(),$("#stage").val(),$("#subject").val()) 
+                                       
+							       
+
+
+							        })
+
+
+						})
+						
+						</script>
+
+
+<script>
+var strchapter;
+</script>
+    @if (Model != null)
+    {
+        if(Model.chapter != null && Model.chapter.ToString() != "")
+        {
+        <script>
+             strchapter="@Model.chapter"
+        </script>
+        }
+    }
+<script>
+function lookup_Lesson_chapter(tenantid,course,department,stage,subject,unit) {
+
+var sendFilterData = {
+	"tenantid":tenantid,
+"course":course,
+"department":department,
+"stage":stage,
+"subject":subject,
+"unit":unit
+}
+
+$.ajax({
+url: '@Url.Action("lookup_Lesson_chapter")',
+dataType: 'json',
+data: sendFilterData,
+success: function(data) {
+
+        if (data.length > 0) {
+            data = data.filter(item => item.chaptername !== null);
+            data.sort((a, b) =>
+	            String(a.chaptername).toLowerCase().localeCompare(String(b.chaptername).toLowerCase()) 
+            );
+        }
+       var ddltarget_chapter="#chapter"
+	    $(ddltarget_chapter).empty();
+		
+		$(ddltarget_chapter).append("<option value=''>Choose</option>");
+
+
+		
+
+		$.each(data, function(index, optionDataInner) {
+
+				    if(strchapter== optionDataInner.Chapterid)
+					$(ddltarget_chapter).append('<option selected value="' + optionDataInner.Chapterid + '">' + optionDataInner.chaptername+ '</option>')
+					else
+					$(ddltarget_chapter).append('<option  value="' + optionDataInner.Chapterid+ '">' + optionDataInner.chaptername+ '</option>')
+					$(ddltarget_chapter).trigger("change")	 		
+
+
+		});
+
+		
+
+	
+},
+error: function(jqXHR, textStatus, errorThrown) {
+if (JSON.stringify(jqXHR.responseText) == "\"API Authorization failed\"")
+{
+swal({
+title: 'Failed!',
+text: jqXHR.responseText,
+type: 'error',
+buttonsStyling: false,
+confirmButtonClass: 'btn btn-primary',
+allowOutsideClick: false
+}).then(function() {
+window.location = "@Url.Action("AuthorizationFailed", "users")"
+}) 
+}
+else
+{
+swal({
+title: 'Contact Administrator !',
+text: jqXHR.responseText,
+type: 'error',
+buttonsStyling: false,
+confirmButtonClass: 'btn btn-primary'
+}) 
+}
+}
+})
+
+}
+</script>
+<script>
+						$(document).ready(function(){
+
+							lookup_Lesson_chapter(str_tenantid,strcourse,strdepartment,strstage,strsubject,strunit)
+							$("#course,#department,#stage,#subject,#unit").change(function(){
+									 
+                                         
+									  
+									 
+									    lookup_Lesson_chapter($("#tenantid").val(),$("#course").val(),$("#department").val(),$("#stage").val(),$("#subject").val(),$("#unit").val()) 
+                                       
+							       
+
+
+							        })
+
+
+						})
+						
+						</script>
+
+<script>
+					$(document).ready(function () {
+						 
+						$("#tenantid").change(function(){
+								 lookup_Lesson_course($("#tenantid").val())
+lookup_Lesson_department($("#tenantid").val(),$("#course").val())
+lookup_Lesson_stage($("#tenantid").val(),$("#course").val(),$("#department").val())
+lookup_Lesson_subject($("#tenantid").val(),$("#course").val(),$("#department").val(),$("#stage").val())
+lookup_Lesson_unit($("#tenantid").val(),$("#course").val(),$("#department").val(),$("#stage").val(),$("#subject").val())
+lookup_Lesson_chapter($("#tenantid").val(),$("#course").val(),$("#department").val(),$("#stage").val(),$("#subject").val(),$("#unit").val())
+
+						})
+					
+
+					});
+					</script>
+
+
+
+

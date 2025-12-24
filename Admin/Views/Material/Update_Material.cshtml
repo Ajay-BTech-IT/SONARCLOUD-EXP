@@ -1,0 +1,1847 @@
+
+			<!-- This code generated from tDev Powered by Mahat, Build Number :#2024-01-001(Updated on 06-01-2024 12:57PM) on 7/28/2025 4:55:38 AM -->
+			@using Microsoft.AspNetCore.Http
+			@inject IHttpContextAccessor HttpContextAccessor
+            @using Admin;
+			@model SyllabusPro.Models.MaterialModel
+			@{
+			ViewData["Title"] = @Resource.updatematerial;
+
+			Layout = "~/Views/Shared/_Layout.cshtml";
+			
+			}
+
+			@using(Html.BeginForm("Update_Material", "Material", FormMethod.Post, new { enctype="multipart/form-data", @id = "formId"}))
+			{
+
+			<div class="card card-block contCard"><!--Form_Main_Card-->
+				<div class="mobileHeader"><!--form_card_header-->
+					<div class="row">
+						<div class="col-sm-12 col-xs-12">
+							<h4 class="formHdr">@Resource.updatematerial</h4>
+						</div>
+					</div>
+				</div><!--form_card_header-->
+				<!--form_error_display-->
+				@if(ViewData["message"] != null)
+				{
+				<div class="row">
+				<div class="col-sm-12 col-xs-12">
+				<div class="alert alert-danger alert-dismissible ">
+				<button type="button" class="close" data-dismiss="alert" aria-label="Close">
+				<span aria-hidden="true">x</span>
+				</button>
+				Info :  @ViewData["message"]
+				</div>
+				</div>
+				</div>
+				}
+				
+				
+				 
+				
+				<!--form_error_display-->
+				<div class=""><!--form_inner_card-->
+					<div class="card-block"><!--form_inner_card_block-->
+					    @Html.HiddenFor(m => m.Materialid)
+                            
+						 
+
+						
+						<div class="row"><!--field_container_row-->
+							<!--fieldsStartsHere-->
+						       <div class="col-sm-3 col-xs-12 p-2 tenantSection">
+						<div>
+						<div class="form-group form-group--float-above my-3" > 
+						<label for="tenantid" class="tenant_display tenant_label">@Resource.tenantdisplayname</label>
+						<select name="tenantid" id="tenantid" class="form-control tenant_display">
+						</select>
+						<i class="form-group__bar"></i>
+						</div>
+						
+						<div id="tenantid-error" class="help-block" style="display: none" role="alert"></div>
+						</div>
+						</div>		
+								 
+				<div class="col-sm-12 col-xs-12 mt-3 Info_craftmyapp_container"><!--form_group_div_block-->
+					<div class="card card-blue card-section cma_section_band list_card_section list_card_tablet">
+							<div class="card-head">
+								<header>@Resource.info</header>
+							</div>
+							<div class="card-body card-container-Padding-NoShadow">
+								<div class="row">
+										<div class="col-sm-3 col-xs-12 p-2 course_craftmyapp_container">
+								<div>
+									<div class="form-group form-group--float-above my-3" > 
+										<label for="course">@Resource.material_course</label>
+										<select name="course" id="course" class="form-control  "></select>
+
+									</div>
+									@Html.ValidationMessageFor(model => model.course)
+									<div id="course-error" class="help-block" style="display: none" role="alert"></div>
+								</div>
+							</div>
+<div class="col-sm-3 col-xs-12 p-2 department_craftmyapp_container">
+								<div>
+									<div class="form-group form-group--float-above my-3" > 
+										<label for="department">@Resource.material_department</label>
+										<select name="department" id="department" class="form-control  "></select>
+
+									</div>
+									@Html.ValidationMessageFor(model => model.department)
+									<div id="department-error" class="help-block" style="display: none" role="alert"></div>
+								</div>
+							</div>
+<div class="col-sm-3 col-xs-12 p-2 stage_craftmyapp_container">
+								<div>
+									<div class="form-group form-group--float-above my-3" > 
+										<label for="stage">@Resource.material_stage</label>
+										<select name="stage" id="stage" class="form-control  "></select>
+
+									</div>
+									@Html.ValidationMessageFor(model => model.stage)
+									<div id="stage-error" class="help-block" style="display: none" role="alert"></div>
+								</div>
+							</div>
+<div class="col-sm-3 col-xs-12 p-2 subject_craftmyapp_container">
+								<div>
+									<div class="form-group form-group--float-above my-3" > 
+										<label for="subject">@Resource.material_subject</label>
+										<select name="subject" id="subject" class="form-control  "></select>
+
+									</div>
+									@Html.ValidationMessageFor(model => model.subject)
+									<div id="subject-error" class="help-block" style="display: none" role="alert"></div>
+								</div>
+							</div>
+<div class="col-sm-3 col-xs-12 p-2 unit_craftmyapp_container">
+								<div>
+									<div class="form-group form-group--float-above my-3" > 
+										<label for="unit">@Resource.material_unit</label>
+										<select name="unit" id="unit" class="form-control  "></select>
+
+									</div>
+									@Html.ValidationMessageFor(model => model.unit)
+									<div id="unit-error" class="help-block" style="display: none" role="alert"></div>
+								</div>
+							</div>
+<div class="col-sm-3 col-xs-12 p-2 chapter_craftmyapp_container">
+								<div>
+									<div class="form-group form-group--float-above my-3" > 
+										<label for="chapter">@Resource.material_chapter</label>
+										<select name="chapter" id="chapter" class="form-control  "></select>
+
+									</div>
+									@Html.ValidationMessageFor(model => model.chapter)
+									<div id="chapter-error" class="help-block" style="display: none" role="alert"></div>
+								</div>
+							</div>
+<div class="col-sm-3 col-xs-12 p-2 lessoninfo_craftmyapp_container">
+								<div>
+									<div class="form-group form-group--float-above my-3" > 
+										<label for="lessoninfo">@Resource.material_lessoninfo</label>
+										<select name="lessoninfo" id="lessoninfo" class="form-control  "></select>
+
+									</div>
+									@Html.ValidationMessageFor(model => model.lessoninfo)
+									<div id="lessoninfo-error" class="help-block" style="display: none" role="alert"></div>
+								</div>
+							</div>
+<div class="col-sm-12 col-xs-12 p-2 lessoncontent_craftmyapp_container">
+								<div>
+									<div class="form-group form-group--float-above my-3" > 
+										<label for="lessoncontent">@Resource.material_lessoncontent</label>
+										@Html.TextAreaFor(m => m.lessoncontent, new {@minlength="0",@maxlength="5000", @class = "form-control form-control-lg mahat_transliterate " })
+
+										<i class="form-group__bar" ></i>
+									</div>
+									@Html.ValidationMessageFor(model => model.lessoncontent)
+									<div id="lessoncontent-error" class="help-block" style="display: none" role="alert"></div>
+								</div>
+							</div>
+
+
+								</div>
+							</div>
+					</div>
+				</div><!--form_group_div_block-->
+			 
+ 
+				<div class="col-sm-12 col-xs-12 mt-3 GeneratedScriptInfo_craftmyapp_container"><!--form_group_div_block-->
+					<div class="card card-blue card-section cma_section_band list_card_section list_card_tablet">
+							<div class="card-head">
+								<header>@Resource.generatedscriptinfo</header>
+							</div>
+							<div class="card-body card-container-Padding-NoShadow">
+								<div class="row">
+										<div class="col-sm-12 col-xs-12 p-2 slidescript_craftmyapp_container">
+								<div>
+									<div class="form-group form-group--float-above my-3" > 
+										<label for="slidescript">@Resource.material_slidescript <b class="iconRed">*</b></label>
+										@Html.TextAreaFor(m => m.slidescript, new {@minlength="0",@maxlength="10000", @class = "form-control form-control-lg mahat_transliterate required" })
+
+										<i class="form-group__bar" ></i>
+									</div>
+									@Html.ValidationMessageFor(model => model.slidescript)
+									<div id="slidescript-error" class="help-block" style="display: none" role="alert"></div>
+								</div>
+							</div>
+<div class="col-sm-12 col-xs-12 p-2 humanizedscript_craftmyapp_container">
+								<div>
+									<div class="form-group form-group--float-above my-3" > 
+										<label for="humanizedscript">@Resource.material_humanizedscript <b class="iconRed">*</b></label>
+										@Html.TextAreaFor(m => m.humanizedscript, new {@minlength="0",@maxlength="15000", @class = "form-control form-control-lg mahat_transliterate required" })
+
+										<i class="form-group__bar" ></i>
+									</div>
+									@Html.ValidationMessageFor(model => model.humanizedscript)
+									<div id="humanizedscript-error" class="help-block" style="display: none" role="alert"></div>
+								</div>
+							</div>
+
+
+								</div>
+							</div>
+					</div>
+				</div><!--form_group_div_block-->
+			 
+ 
+				<div class="col-sm-12 col-xs-12 mt-3 Content_craftmyapp_container"><!--form_group_div_block-->
+					<div class="card card-blue card-section cma_section_band list_card_section list_card_tablet">
+							<div class="card-head">
+								<header>@Resource.content</header>
+							</div>
+							<div class="card-body card-container-Padding-NoShadow">
+								<div class="row">
+										<div class="col-sm-3 col-xs-12 p-2 genimage_craftmyapp_container list_card_section list_card_tablet">
+                                            <div>
+                                               
+                                                <div class="form-group form-group--float-above my-3">
+                                                 <label for="genimage">@Resource.material_genimage <b class="iconRed">*</b></label>
+                                                    <div class="input-file">
+                                                        <input type="hidden"  id="genimage_existing" name="genimage_existing">
+                                                        <input type="file" multiple accept="image/*"  id="genimage" name="genimage" class="attachments">
+                                                        <label for="genimage">Browse</label>
+                                                        <span class="genimagefilebtn filebtn"></span>
+                                                        <div id="attachmentDisp" href="" >
+                                                            <span id = "genimageshowFiles" class="btn-sm btn-default showFiles" data-toggle="modal" data-target="#genimageModalotherdocuments"></span>
+                                                        </div>
+                                                    </div>
+                                                    <!--uploaded files-->
+                                                    <!-- Modal content-->
+                                                    <div class="modal-content uploaded_files" id="genimageModalotherdocuments">
+                                                        <div class="modal-header">
+                                                            <h4 class="modal-title"><img src = "~/images/upload-file.png" alt="file"/><span>Uploaded Files</span></h4>
+                                                            <button type = "button" class="close" data-dismiss="modal">&times;</button>
+                                                        </div>
+                                                        <div class="modal-body">
+                                                            <div id = "genimageAttachedFiles">
+                                                                <table id = "genimagefilesTab" class="table table-striped"></table>
+                                                            </div>
+                                                        </div>
+                                                        <div class="modal-footer">
+                                                            <button type = "button" class="btn btn-sm btn-default" data-dismiss="modal">Close</button>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                         </div>
+<div class="col-sm-3 col-xs-12 p-2 audio_craftmyapp_container list_card_section list_card_tablet">
+                                            <div>
+                                               
+                                                <div class="form-group form-group--float-above my-3">
+                                                 <label for="audio">@Resource.material_audio <b class="iconRed">*</b></label>
+                                                    <div class="input-file">
+                                                        <input type="hidden"  id="audio_existing" name="audio_existing">
+                                                        <input type="file" multiple accept="audio/*,audio/mp4"  id="audio" name="audio" class="attachments">
+                                                        <label for="audio">Browse</label>
+                                                        <span class="audiofilebtn filebtn"></span>
+                                                        <div id="attachmentDisp" href="" >
+                                                            <span id = "audioshowFiles" class="btn-sm btn-default showFiles" data-toggle="modal" data-target="#audioModalotherdocuments"></span>
+                                                        </div>
+                                                    </div>
+                                                    <!--uploaded files-->
+                                                    <!-- Modal content-->
+                                                    <div class="modal-content uploaded_files" id="audioModalotherdocuments">
+                                                        <div class="modal-header">
+                                                            <h4 class="modal-title"><img src = "~/images/upload-file.png" alt="file"/><span>Uploaded Files</span></h4>
+                                                            <button type = "button" class="close" data-dismiss="modal">&times;</button>
+                                                        </div>
+                                                        <div class="modal-body">
+                                                            <div id = "audioAttachedFiles">
+                                                                <table id = "audiofilesTab" class="table table-striped"></table>
+                                                            </div>
+                                                        </div>
+                                                        <div class="modal-footer">
+                                                            <button type = "button" class="btn btn-sm btn-default" data-dismiss="modal">Close</button>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                         </div>
+<div class="col-sm-3 col-xs-12 p-2 video_craftmyapp_container list_card_section list_card_tablet">
+                                            <div>
+                                               
+                                                <div class="form-group form-group--float-above my-3">
+                                                 <label for="video">@Resource.material_video <b class="iconRed">*</b></label>
+                                                    <div class="input-file">
+                                                        <input type="hidden"  id="video_existing" name="video_existing">
+                                                        <input type="file" multiple accept="video/*"  id="video" name="video" class="attachments">
+                                                        <label for="video">Browse</label>
+                                                        <span class="videofilebtn filebtn"></span>
+                                                        <div id="attachmentDisp" href="" >
+                                                            <span id = "videoshowFiles" class="btn-sm btn-default showFiles" data-toggle="modal" data-target="#videoModalotherdocuments"></span>
+                                                        </div>
+                                                    </div>
+                                                    <!--uploaded files-->
+                                                    <!-- Modal content-->
+                                                    <div class="modal-content uploaded_files" id="videoModalotherdocuments">
+                                                        <div class="modal-header">
+                                                            <h4 class="modal-title"><img src = "~/images/upload-file.png" alt="file"/><span>Uploaded Files</span></h4>
+                                                            <button type = "button" class="close" data-dismiss="modal">&times;</button>
+                                                        </div>
+                                                        <div class="modal-body">
+                                                            <div id = "videoAttachedFiles">
+                                                                <table id = "videofilesTab" class="table table-striped"></table>
+                                                            </div>
+                                                        </div>
+                                                        <div class="modal-footer">
+                                                            <button type = "button" class="btn btn-sm btn-default" data-dismiss="modal">Close</button>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                         </div>
+
+
+								</div>
+							</div>
+					</div>
+				</div><!--form_group_div_block-->
+			 
+
+
+							<!--fieldsEndsHere-->	
+						</div><!--field_container_row-->
+
+
+						<div class="card-block"><!--form_button_card_block-->
+							<button type="button" onclick="window.history.back()"  class="btn btn-secondary cma_cancel_button waves-effect">@Resource.back</button>
+							<button type="button" id="btnSubmit" class="btn cma_primary_button  cma_save_button waves-effect pull-right">@Resource.updatematerial</button>
+						</div><!--form_button_card_block-->
+
+
+					</div><!--form_inner_card_block-->
+				</div><!--form_inner_card-->
+			</div><!--Form_Main_Card-->
+
+			}<!--EndFORM-->
+
+
+			
+			 <!--from_cma_script-->
+			 <script type="text/javascript">
+				$(document).ready(function () {
+
+
+				var Actions=getAutho("Material","edit")
+				if(Actions == undefined){
+				window.location = "@Url.Action("RoleAuthorizationFailed", "users")"
+				}
+
+
+				});
+				</script>
+			
+			<script>
+	var genimageuploaded_attachments=[];
+	 
+</script>
+    @if (Model != null)
+    {
+        if(Model.genimage != null && Model.genimage.ToString() != "")
+        {
+        <script>
+             genimageuploaded_attachments= "@Model.genimage".split('|').filter(Boolean);
+			$("#genimage_existing").val("@Model.genimage")
+        </script>
+        }
+    }
+ 
+<script>
+    
+   
+    var fileInputgenimage = document.getElementById('genimage');
+    var filesTabgenimage = $('#genimagefilesTab');
+    var uploadernamegenimage = document.querySelector(".genimagefilebtn");
+    var genimageselectedFiles = [];
+    var genimageexistingFiles = genimageuploaded_attachments;
+    renderExistingFileListOfgenimage();
+    updateFileCountofgenimage();
+	
+
+	fileInputgenimage.addEventListener('change', function (e) {
+		var files = e.target.files;
+
+		// Append the newly selected files to the existing genimageselectedFiles array
+		genimageselectedFiles.push(...files);
+
+
+		// Render the file list
+		renderFileListofgenimage();
+
+		 
+
+		// Update the file count
+		updateFileCountofgenimage();
+	});
+	function renderExistingFileListOfgenimage() {
+	 	// Remove all <tr> elements with the class name existingFile
+		filesTabgenimage.find('tr.existingFile').remove();
+
+
+		// Render the updated file list
+		for (var i = 0; i < genimageexistingFiles.length; i++) {
+			var file = genimageexistingFiles[i];
+
+			var fileName = file;
+			var icon_Class = getIconClass(fileName);
+              var filedisplayname = fileName.substring(fileName.lastIndexOf('/') + 1);
+			                                                                     
+			var row = $('<tr>').attr('id', 'filegenimage' + i).attr('class', 'existingFile');
+			row.append($('<td>').addClass('ico_lst').html('<img src="' + vBaseurl + '' + icon_Class + '" alt="icon"/>'));
+            row.append($('<td>').addClass('cont_lst').html('<a href="' + fileName + '" target="_blank" id="' + fileName + '" class="filedisplay" title="' + fileName + '"><span>' + filedisplayname + '</span></a>'));
+			row.append($('<td>').addClass('delete_lst').html('<span class="btn btn-sm deleteAttach delexistinggenimage' + i + '"><img src="' + vBaseurl + '/images/delete.png" alt="icon"></span>'));
+
+			filesTabgenimage.append(row);
+
+			// Bind the click event for the delete button using a function
+			bindDeleteExistingEventgenimage(i);
+		}
+	}
+
+	function renderFileListofgenimage() {
+		// Remove all <tr> elements with the class name newFile
+		filesTabgenimage.find('tr.newFile').remove();
+
+		// Render the updated file list
+		for (var i = 0; i < genimageselectedFiles.length; i++) {
+			var file = genimageselectedFiles[i];
+
+			var fileName = file.name;
+			var icon_Class = getIconClass(fileName);
+
+			var row = $('<tr>').attr('id', 'filegenimage' + i).attr('class', 'newFile');
+			row.append($('<td>').addClass('ico_lst').html('<img src="' + vBaseurl + '' + icon_Class + '" alt="icon"/>'));
+			row.append($('<td>').addClass('cont_lst').html('<a href="' + URL.createObjectURL(file) + '" target="_blank" id="' + fileName + '" class="filedisplay" title="' + fileName + '"><span>' + fileName + '</span></a>'));
+			row.append($('<td>').addClass('delete_lst').html('<span class="btn btn-sm deleteAttach delgenimage' + i + '"><img src="' + vBaseurl + '/images/delete.png" alt="icon"></span>'));
+
+			filesTabgenimage.append(row);
+
+			// Bind the click event for the delete button using a function
+			bindDeleteEventgenimage(i);
+		}
+	}
+
+	function bindDeleteEventgenimage(index) {
+		$(".delgenimage" + index).click(function () {
+			// Remove the file from the selected files array
+			genimageselectedFiles.splice(index, 1);
+
+			// Re-render the file list
+			renderFileListofgenimage();
+
+			// Update the file count
+			updateFileCountofgenimage();
+		});
+	}
+	function bindDeleteExistingEventgenimage(index) {
+		$(".delexistinggenimage" + index).click(function () {
+			// Remove the file from the selected files array
+			genimageexistingFiles.splice(index, 1);
+			
+			$("#genimage_existing").val(genimageexistingFiles.join('|'))
+			
+			// Re-render the file list
+			renderExistingFileListOfgenimage();
+
+			// Update the file count
+			updateFileCountofgenimage();
+		});
+	}
+	function updateFileCountofgenimage() {
+		// Display the file count
+		uploadernamegenimage.innerHTML = genimageselectedFiles.length + genimageexistingFiles.length + ' files selected';
+		 
+	}
+
+
+
+</script>
+<link href="~/components/jquery-colorbox/colorbox.css" rel="stylesheet" />
+								<script src="~/components/jquery-colorbox/jquery.colorbox.js"></script> 
+<script>
+	var audiouploaded_attachments=[];
+	 
+</script>
+    @if (Model != null)
+    {
+        if(Model.audio != null && Model.audio.ToString() != "")
+        {
+        <script>
+             audiouploaded_attachments= "@Model.audio".split('|').filter(Boolean);
+			$("#audio_existing").val("@Model.audio")
+        </script>
+        }
+    }
+ 
+<script>
+    
+   
+    var fileInputaudio = document.getElementById('audio');
+    var filesTabaudio = $('#audiofilesTab');
+    var uploadernameaudio = document.querySelector(".audiofilebtn");
+    var audioselectedFiles = [];
+    var audioexistingFiles = audiouploaded_attachments;
+    renderExistingFileListOfaudio();
+    updateFileCountofaudio();
+	
+
+	fileInputaudio.addEventListener('change', function (e) {
+		var files = e.target.files;
+
+		// Append the newly selected files to the existing audioselectedFiles array
+		audioselectedFiles.push(...files);
+
+
+		// Render the file list
+		renderFileListofaudio();
+
+		 
+
+		// Update the file count
+		updateFileCountofaudio();
+	});
+	function renderExistingFileListOfaudio() {
+	 	// Remove all <tr> elements with the class name existingFile
+		filesTabaudio.find('tr.existingFile').remove();
+
+
+		// Render the updated file list
+		for (var i = 0; i < audioexistingFiles.length; i++) {
+			var file = audioexistingFiles[i];
+
+			var fileName = file;
+			var icon_Class = getIconClass(fileName);
+              var filedisplayname = fileName.substring(fileName.lastIndexOf('/') + 1);
+			                                                                     
+			var row = $('<tr>').attr('id', 'fileaudio' + i).attr('class', 'existingFile');
+			row.append($('<td>').addClass('ico_lst').html('<img src="' + vBaseurl + '' + icon_Class + '" alt="icon"/>'));
+            row.append($('<td>').addClass('cont_lst').html('<a href="' + fileName + '" target="_blank" id="' + fileName + '" class="filedisplay" title="' + fileName + '"><span>' + filedisplayname + '</span></a>'));
+			row.append($('<td>').addClass('delete_lst').html('<span class="btn btn-sm deleteAttach delexistingaudio' + i + '"><img src="' + vBaseurl + '/images/delete.png" alt="icon"></span>'));
+
+			filesTabaudio.append(row);
+
+			// Bind the click event for the delete button using a function
+			bindDeleteExistingEventaudio(i);
+		}
+	}
+
+	function renderFileListofaudio() {
+		// Remove all <tr> elements with the class name newFile
+		filesTabaudio.find('tr.newFile').remove();
+
+		// Render the updated file list
+		for (var i = 0; i < audioselectedFiles.length; i++) {
+			var file = audioselectedFiles[i];
+
+			var fileName = file.name;
+			var icon_Class = getIconClass(fileName);
+
+			var row = $('<tr>').attr('id', 'fileaudio' + i).attr('class', 'newFile');
+			row.append($('<td>').addClass('ico_lst').html('<img src="' + vBaseurl + '' + icon_Class + '" alt="icon"/>'));
+			row.append($('<td>').addClass('cont_lst').html('<a href="' + URL.createObjectURL(file) + '" target="_blank" id="' + fileName + '" class="filedisplay" title="' + fileName + '"><span>' + fileName + '</span></a>'));
+			row.append($('<td>').addClass('delete_lst').html('<span class="btn btn-sm deleteAttach delaudio' + i + '"><img src="' + vBaseurl + '/images/delete.png" alt="icon"></span>'));
+
+			filesTabaudio.append(row);
+
+			// Bind the click event for the delete button using a function
+			bindDeleteEventaudio(i);
+		}
+	}
+
+	function bindDeleteEventaudio(index) {
+		$(".delaudio" + index).click(function () {
+			// Remove the file from the selected files array
+			audioselectedFiles.splice(index, 1);
+
+			// Re-render the file list
+			renderFileListofaudio();
+
+			// Update the file count
+			updateFileCountofaudio();
+		});
+	}
+	function bindDeleteExistingEventaudio(index) {
+		$(".delexistingaudio" + index).click(function () {
+			// Remove the file from the selected files array
+			audioexistingFiles.splice(index, 1);
+			
+			$("#audio_existing").val(audioexistingFiles.join('|'))
+			
+			// Re-render the file list
+			renderExistingFileListOfaudio();
+
+			// Update the file count
+			updateFileCountofaudio();
+		});
+	}
+	function updateFileCountofaudio() {
+		// Display the file count
+		uploadernameaudio.innerHTML = audioselectedFiles.length + audioexistingFiles.length + ' files selected';
+		 
+	}
+
+
+
+</script>
+<script>
+	var videouploaded_attachments=[];
+	 
+</script>
+    @if (Model != null)
+    {
+        if(Model.video != null && Model.video.ToString() != "")
+        {
+        <script>
+             videouploaded_attachments= "@Model.video".split('|').filter(Boolean);
+			$("#video_existing").val("@Model.video")
+        </script>
+        }
+    }
+ 
+<script>
+    
+   
+    var fileInputvideo = document.getElementById('video');
+    var filesTabvideo = $('#videofilesTab');
+    var uploadernamevideo = document.querySelector(".videofilebtn");
+    var videoselectedFiles = [];
+    var videoexistingFiles = videouploaded_attachments;
+    renderExistingFileListOfvideo();
+    updateFileCountofvideo();
+	
+
+	fileInputvideo.addEventListener('change', function (e) {
+		var files = e.target.files;
+
+		// Append the newly selected files to the existing videoselectedFiles array
+		videoselectedFiles.push(...files);
+
+
+		// Render the file list
+		renderFileListofvideo();
+
+		 
+
+		// Update the file count
+		updateFileCountofvideo();
+	});
+	function renderExistingFileListOfvideo() {
+	 	// Remove all <tr> elements with the class name existingFile
+		filesTabvideo.find('tr.existingFile').remove();
+
+
+		// Render the updated file list
+		for (var i = 0; i < videoexistingFiles.length; i++) {
+			var file = videoexistingFiles[i];
+
+			var fileName = file;
+			var icon_Class = getIconClass(fileName);
+              var filedisplayname = fileName.substring(fileName.lastIndexOf('/') + 1);
+			                                                                     
+			var row = $('<tr>').attr('id', 'filevideo' + i).attr('class', 'existingFile');
+			row.append($('<td>').addClass('ico_lst').html('<img src="' + vBaseurl + '' + icon_Class + '" alt="icon"/>'));
+            row.append($('<td>').addClass('cont_lst').html('<a href="' + fileName + '" target="_blank" id="' + fileName + '" class="filedisplay" title="' + fileName + '"><span>' + filedisplayname + '</span></a>'));
+			row.append($('<td>').addClass('delete_lst').html('<span class="btn btn-sm deleteAttach delexistingvideo' + i + '"><img src="' + vBaseurl + '/images/delete.png" alt="icon"></span>'));
+
+			filesTabvideo.append(row);
+
+			// Bind the click event for the delete button using a function
+			bindDeleteExistingEventvideo(i);
+		}
+	}
+
+	function renderFileListofvideo() {
+		// Remove all <tr> elements with the class name newFile
+		filesTabvideo.find('tr.newFile').remove();
+
+		// Render the updated file list
+		for (var i = 0; i < videoselectedFiles.length; i++) {
+			var file = videoselectedFiles[i];
+
+			var fileName = file.name;
+			var icon_Class = getIconClass(fileName);
+
+			var row = $('<tr>').attr('id', 'filevideo' + i).attr('class', 'newFile');
+			row.append($('<td>').addClass('ico_lst').html('<img src="' + vBaseurl + '' + icon_Class + '" alt="icon"/>'));
+			row.append($('<td>').addClass('cont_lst').html('<a href="' + URL.createObjectURL(file) + '" target="_blank" id="' + fileName + '" class="filedisplay" title="' + fileName + '"><span>' + fileName + '</span></a>'));
+			row.append($('<td>').addClass('delete_lst').html('<span class="btn btn-sm deleteAttach delvideo' + i + '"><img src="' + vBaseurl + '/images/delete.png" alt="icon"></span>'));
+
+			filesTabvideo.append(row);
+
+			// Bind the click event for the delete button using a function
+			bindDeleteEventvideo(i);
+		}
+	}
+
+	function bindDeleteEventvideo(index) {
+		$(".delvideo" + index).click(function () {
+			// Remove the file from the selected files array
+			videoselectedFiles.splice(index, 1);
+
+			// Re-render the file list
+			renderFileListofvideo();
+
+			// Update the file count
+			updateFileCountofvideo();
+		});
+	}
+	function bindDeleteExistingEventvideo(index) {
+		$(".delexistingvideo" + index).click(function () {
+			// Remove the file from the selected files array
+			videoexistingFiles.splice(index, 1);
+			
+			$("#video_existing").val(videoexistingFiles.join('|'))
+			
+			// Re-render the file list
+			renderExistingFileListOfvideo();
+
+			// Update the file count
+			updateFileCountofvideo();
+		});
+	}
+	function updateFileCountofvideo() {
+		// Display the file count
+		uploadernamevideo.innerHTML = videoselectedFiles.length + videoexistingFiles.length + ' files selected';
+		 
+	}
+
+
+
+</script>
+
+			
+			
+			 
+@if (Model != null)
+{
+<script>
+str_tenantid = "@Model.tenantid"
+</script>
+}
+<script>
+
+$(document).ready(function () {
+if("@Context.Session.GetString("SyllabusProshowtenant")" =="Y")
+ {
+$.ajax({
+url: '@Url.Action("get_project_tenant","tenant")',
+dataType: 'json',
+data:{"tenantid": str_tenantid },
+success: function(data) {
+if (data.length > 0) {
+    data = data.filter(item => item.firstname !== null);
+    data.sort((a, b) =>
+    String(a.firstname).toLowerCase().localeCompare(String(b.firstname).toLowerCase()) 
+    );
+}
+
+
+var ddltarget = "#tenantid"
+$(ddltarget).empty();
+$(ddltarget).append("<option value=''>Choose</option>") 
+$.each(data, function(index, optionDataInner) {
+
+
+
+if(str_tenantid == optionDataInner.tenantid)
+{
+$(ddltarget).append("<option selected value='" + optionDataInner.tenantid + "'>" + optionDataInner.firstname + "</option>")
+}else{
+$(ddltarget).append("<option value='" + optionDataInner.tenantid + "'>" + optionDataInner.firstname + "</option>")
+};
+});
+$(ddltarget).select2()
+},
+error: function(jqXHR, textStatus, errorThrown) {
+if (JSON.stringify(jqXHR.responseText) == "\"API Authorization failed\"")
+{
+swal({
+title: 'Failed!',
+text: jqXHR.responseText,
+type: 'error',
+buttonsStyling: false,
+confirmButtonClass: 'btn btn-primary',
+allowOutsideClick: false
+}).then(function() {
+window.location = "@Url.Action("AuthorizationFailed", "users")"
+}) 
+}
+else
+{
+swal({
+title: 'Contact Administrator !',
+text: jqXHR.responseText,
+type: 'error',
+buttonsStyling: false,
+confirmButtonClass: 'btn btn-primary'
+}) 
+}
+}
+})
+}else
+{
+
+	$(".tenant_display").hide()
+}
+});
+</script>
+			
+			<script>
+            
+			
+			$("#lessoncontent").prop('disabled', true)
+
+			</script>
+			
+  
+ 
+                            <script>
+                            var posturl='';
+                            </script>
+
+                             @if (Model == null)
+                             {
+	                             <script>
+                                posturl = '@Url.Action("Add_Material")';
+	                            </script>
+                            }else{
+	   
+	                                <script>
+                                                   posturl = '@Url.Action("Update_Material")';
+			 
+						                                  </script>    			              
+                              
+	 
+							                            ViewData["Title"] = @Resource.updatematerial;
+						                                 <script>
+                   
+					                                 $("#btnSubmit").html("@Resource.updatematerial")
+						                                  </script>    
+ 
+ 
+                            }
+
+<script>
+$(document).ready(function () {
+	
+	
+           
+                $.validator.addMethod("invalidphone", function (value, element) {
+                if (value == 'invalid') {
+                return false;
+                }
+                return true;
+                }, "Please enter valid value");
+
+                                        $('#formId').validate({
+                                        ignore: ":hidden:not(.invalidphone)",
+                                        highlight: function(element) {
+                                        $(element).closest('.form-group').addClass('has-error');
+                                        $(element).closest('.form-group').removeClass('has-success');
+                                        $(element).addClass('form-control-error');
+                                        $(element).removeClass('form-control-success');
+                                        },
+                                        unhighlight: function(element) {
+                                        $(element).closest('.form-group').removeClass('has-error');
+                                        $(element).closest('.form-group').addClass('has-success');
+                                        $(element).addClass('form-control-success');
+                                        $(element).removeClass('form-control-error');
+                                        },
+                                        errorElement: 'span',
+                                        errorClass: 'help-block',
+                                        errorPlacement: function (error, element) {
+                                                    if (element.hasClass("invalidphone")) {
+                                                        error.addClass("invalidphoneerror");
+                                                         error.insertAfter(element.closest('.input-group'));
+                                                    } else {
+                                                         error.insertAfter(element.closest('.input-group'));
+                                                    }
+                                                }
+                                        });
+ 	 
+var validator = $("#formId").validate({ /* settings */ });
+ 
+$("#btnSubmit").click(function(){
+ 
+ 
+ 
+
+ 
+ 
+
+ $("#lessoncontent").prop('disabled', false)
+if ($("#formId").valid()){
+ $(".page-loader").show()
+ 
+ var form = $('#formId')[0];
+ var formdata = new FormData(form);
+
+ 
+
+ 
+ formdata.delete('genimage');
+                     for (var i = 0; i < genimageselectedFiles.length; i++) {
+		                     formdata.append('genimage', genimageselectedFiles[i]);
+                        }
+formdata.delete('audio');
+                     for (var i = 0; i < audioselectedFiles.length; i++) {
+		                     formdata.append('audio', audioselectedFiles[i]);
+                        }
+formdata.delete('video');
+                     for (var i = 0; i < videoselectedFiles.length; i++) {
+		                     formdata.append('video', videoselectedFiles[i]);
+                        }
+
+ 
+ 
+
+ 
+$.ajax({
+url: posturl,
+type:'POST',
+enctype: 'multipart/form-data',
+processData: false,   
+contentType: false,
+cache: false,
+data: formdata,
+success: function(data) {
+  
+  $(".page-loader").hide();
+ if(data=="Success"){
+ $(".page-loader").hide();
+
+ 	var Actions_=getAutho("Material","list")
+	if(Actions_ !=  undefined)
+	{
+		var list_URL = "@Url.Action("entry.viewname", "Material")"
+		                                                                list_URL = list_URL.replace("entry.viewname", Actions_.actionmethodname);
+		                                                                window.location=list_URL;
+	 
+	}
+   
+ }
+    else {
+                                $(".page-loader").hide();
+                                swal({
+                                    title: "Error !!",
+                                    text: data,
+
+                                    type: "error",
+                                    showCancelButton: false,
+                                    confirmButtonText: "OK",
+                                })
+
+
+                            }
+
+ 
+},
+	error: function(jqXHR, textStatus, errorThrown) {
+	if (JSON.stringify(jqXHR.responseText) == "\"API Authorization failed\"")
+	{
+	swal({
+	title: 'Failed!',
+	text: jqXHR.responseText,
+	type: 'error',
+	buttonsStyling: false,
+	confirmButtonClass: 'btn btn-primary',
+	allowOutsideClick: false
+	}).then(function() {
+	window.location = "@Url.Action("AuthorizationFailed", "users")"
+	}) 
+	}
+	else
+	{
+	swal({
+	title: 'Contact Administrator !',
+	text: jqXHR.responseText,
+	type: 'error',
+	buttonsStyling: false,
+	confirmButtonClass: 'btn btn-primary'
+	}) 
+	}
+	}
+})
+
+
+
+
+}else{
+validator.focusInvalid();
+swal({
+title: 'Validation Failed !',
+text: "Please check your entry",
+type: 'error',
+buttonsStyling: false,
+confirmButtonClass: 'btn btn-primary'
+ })
+}
+})
+})
+
+
+</script>
+
+			
+			
+            
+            
+
+			 
+             
+                
+
+
+			 <!--to_cma_script-->
+			
+
+<script>
+var strcourse;
+</script>
+    @if (Model != null)
+    {
+        if(Model.course != null && Model.course.ToString() != "")
+        {
+        <script>
+             strcourse="@Model.course"
+        </script>
+        }
+    }
+<script>
+function lookup_Material_course(tenantid) {
+
+var sendFilterData = {
+	"tenantid":tenantid
+}
+
+$.ajax({
+url: '@Url.Action("lookup_Material_course")',
+dataType: 'json',
+data: sendFilterData,
+success: function(data) {
+
+        if (data.length > 0) {
+            data = data.filter(item => item.coursename !== null);
+            data.sort((a, b) =>
+	            String(a.coursename).toLowerCase().localeCompare(String(b.coursename).toLowerCase()) 
+            );
+        }
+       var ddltarget_course="#course"
+	    $(ddltarget_course).empty();
+		
+		$(ddltarget_course).append("<option value=''>Choose</option>");
+
+
+		
+
+		$.each(data, function(index, optionDataInner) {
+
+				    if(strcourse== optionDataInner.Courseid)
+					$(ddltarget_course).append('<option selected value="' + optionDataInner.Courseid + '">' + optionDataInner.coursename+ '</option>')
+					else
+					$(ddltarget_course).append('<option  value="' + optionDataInner.Courseid+ '">' + optionDataInner.coursename+ '</option>')
+
+
+		});
+
+		
+
+	
+},
+error: function(jqXHR, textStatus, errorThrown) {
+if (JSON.stringify(jqXHR.responseText) == "\"API Authorization failed\"")
+{
+swal({
+title: 'Failed!',
+text: jqXHR.responseText,
+type: 'error',
+buttonsStyling: false,
+confirmButtonClass: 'btn btn-primary',
+allowOutsideClick: false
+}).then(function() {
+window.location = "@Url.Action("AuthorizationFailed", "users")"
+}) 
+}
+else
+{
+swal({
+title: 'Contact Administrator !',
+text: jqXHR.responseText,
+type: 'error',
+buttonsStyling: false,
+confirmButtonClass: 'btn btn-primary'
+}) 
+}
+}
+})
+
+}
+</script>
+<script>
+						$(document).ready(function(){
+
+							lookup_Material_course(str_tenantid)
+							
+
+
+						})
+						
+						</script>
+
+
+<script>
+var strdepartment;
+</script>
+    @if (Model != null)
+    {
+        if(Model.department != null && Model.department.ToString() != "")
+        {
+        <script>
+             strdepartment="@Model.department"
+        </script>
+        }
+    }
+<script>
+function lookup_Material_department(tenantid,course) {
+
+var sendFilterData = {
+	"tenantid":tenantid,
+"course":course
+}
+
+$.ajax({
+url: '@Url.Action("lookup_Material_department")',
+dataType: 'json',
+data: sendFilterData,
+success: function(data) {
+
+        if (data.length > 0) {
+            data = data.filter(item => item.departmentname !== null);
+            data.sort((a, b) =>
+	            String(a.departmentname).toLowerCase().localeCompare(String(b.departmentname).toLowerCase()) 
+            );
+        }
+       var ddltarget_department="#department"
+	    $(ddltarget_department).empty();
+		
+		$(ddltarget_department).append("<option value=''>Choose</option>");
+
+
+		
+
+		$.each(data, function(index, optionDataInner) {
+
+				    if(strdepartment== optionDataInner.Departmentid)
+					$(ddltarget_department).append('<option selected value="' + optionDataInner.Departmentid + '">' + optionDataInner.departmentname+ '</option>')
+					else
+					$(ddltarget_department).append('<option  value="' + optionDataInner.Departmentid+ '">' + optionDataInner.departmentname+ '</option>')
+
+
+		});
+
+		
+
+	
+},
+error: function(jqXHR, textStatus, errorThrown) {
+if (JSON.stringify(jqXHR.responseText) == "\"API Authorization failed\"")
+{
+swal({
+title: 'Failed!',
+text: jqXHR.responseText,
+type: 'error',
+buttonsStyling: false,
+confirmButtonClass: 'btn btn-primary',
+allowOutsideClick: false
+}).then(function() {
+window.location = "@Url.Action("AuthorizationFailed", "users")"
+}) 
+}
+else
+{
+swal({
+title: 'Contact Administrator !',
+text: jqXHR.responseText,
+type: 'error',
+buttonsStyling: false,
+confirmButtonClass: 'btn btn-primary'
+}) 
+}
+}
+})
+
+}
+</script>
+<script>
+						$(document).ready(function(){
+
+							lookup_Material_department(str_tenantid,strcourse)
+							$("#course").change(function(){
+									 
+                                         
+									  
+									 
+									    lookup_Material_department($("#tenantid").val(),$("#course").val()) 
+                                       
+							       
+
+
+							        })
+
+
+						})
+						
+						</script>
+
+
+<script>
+var strstage;
+</script>
+    @if (Model != null)
+    {
+        if(Model.stage != null && Model.stage.ToString() != "")
+        {
+        <script>
+             strstage="@Model.stage"
+        </script>
+        }
+    }
+<script>
+function lookup_Material_stage(tenantid,course,department) {
+
+var sendFilterData = {
+	"tenantid":tenantid,
+"course":course,
+"department":department
+}
+
+$.ajax({
+url: '@Url.Action("lookup_Material_stage")',
+dataType: 'json',
+data: sendFilterData,
+success: function(data) {
+
+        if (data.length > 0) {
+            data = data.filter(item => item.leveltype !== null);
+            data.sort((a, b) =>
+	            String(a.leveltype).toLowerCase().localeCompare(String(b.leveltype).toLowerCase()) 
+            );
+        }
+       var ddltarget_stage="#stage"
+	    $(ddltarget_stage).empty();
+		
+		$(ddltarget_stage).append("<option value=''>Choose</option>");
+
+
+		
+
+		$.each(data, function(index, optionDataInner) {
+
+				    if(strstage== optionDataInner.Stageid)
+					$(ddltarget_stage).append('<option selected value="' + optionDataInner.Stageid + '">' + optionDataInner.leveltype+ '</option>')
+					else
+					$(ddltarget_stage).append('<option  value="' + optionDataInner.Stageid+ '">' + optionDataInner.leveltype+ '</option>')
+
+
+		});
+
+		
+
+	
+},
+error: function(jqXHR, textStatus, errorThrown) {
+if (JSON.stringify(jqXHR.responseText) == "\"API Authorization failed\"")
+{
+swal({
+title: 'Failed!',
+text: jqXHR.responseText,
+type: 'error',
+buttonsStyling: false,
+confirmButtonClass: 'btn btn-primary',
+allowOutsideClick: false
+}).then(function() {
+window.location = "@Url.Action("AuthorizationFailed", "users")"
+}) 
+}
+else
+{
+swal({
+title: 'Contact Administrator !',
+text: jqXHR.responseText,
+type: 'error',
+buttonsStyling: false,
+confirmButtonClass: 'btn btn-primary'
+}) 
+}
+}
+})
+
+}
+</script>
+<script>
+						$(document).ready(function(){
+
+							lookup_Material_stage(str_tenantid,strcourse,strdepartment)
+							$("#course,#department").change(function(){
+									 
+                                         
+									  
+									 
+									    lookup_Material_stage($("#tenantid").val(),$("#course").val(),$("#department").val()) 
+                                       
+							       
+
+
+							        })
+
+
+						})
+						
+						</script>
+
+
+<script>
+var strsubject;
+</script>
+    @if (Model != null)
+    {
+        if(Model.subject != null && Model.subject.ToString() != "")
+        {
+        <script>
+             strsubject="@Model.subject"
+        </script>
+        }
+    }
+<script>
+function lookup_Material_subject(tenantid,course,department,stage) {
+
+var sendFilterData = {
+	"tenantid":tenantid,
+"course":course,
+"department":department,
+"stage":stage
+}
+
+$.ajax({
+url: '@Url.Action("lookup_Material_subject")',
+dataType: 'json',
+data: sendFilterData,
+success: function(data) {
+
+        if (data.length > 0) {
+            data = data.filter(item => item.subjectname !== null);
+            data.sort((a, b) =>
+	            String(a.subjectname).toLowerCase().localeCompare(String(b.subjectname).toLowerCase()) 
+            );
+        }
+       var ddltarget_subject="#subject"
+	    $(ddltarget_subject).empty();
+		
+		$(ddltarget_subject).append("<option value=''>Choose</option>");
+
+
+		
+
+		$.each(data, function(index, optionDataInner) {
+
+				    if(strsubject== optionDataInner.Subjectid)
+					$(ddltarget_subject).append('<option selected value="' + optionDataInner.Subjectid + '">' + optionDataInner.subjectname+ '</option>')
+					else
+					$(ddltarget_subject).append('<option  value="' + optionDataInner.Subjectid+ '">' + optionDataInner.subjectname+ '</option>')
+
+
+		});
+
+		
+
+	
+},
+error: function(jqXHR, textStatus, errorThrown) {
+if (JSON.stringify(jqXHR.responseText) == "\"API Authorization failed\"")
+{
+swal({
+title: 'Failed!',
+text: jqXHR.responseText,
+type: 'error',
+buttonsStyling: false,
+confirmButtonClass: 'btn btn-primary',
+allowOutsideClick: false
+}).then(function() {
+window.location = "@Url.Action("AuthorizationFailed", "users")"
+}) 
+}
+else
+{
+swal({
+title: 'Contact Administrator !',
+text: jqXHR.responseText,
+type: 'error',
+buttonsStyling: false,
+confirmButtonClass: 'btn btn-primary'
+}) 
+}
+}
+})
+
+}
+</script>
+<script>
+						$(document).ready(function(){
+
+							lookup_Material_subject(str_tenantid,strcourse,strdepartment,strstage)
+							$("#course,#department,#stage").change(function(){
+									 
+                                         
+									  
+									 
+									    lookup_Material_subject($("#tenantid").val(),$("#course").val(),$("#department").val(),$("#stage").val()) 
+                                       
+							       
+
+
+							        })
+
+
+						})
+						
+						</script>
+
+
+<script>
+var strunit;
+</script>
+    @if (Model != null)
+    {
+        if(Model.unit != null && Model.unit.ToString() != "")
+        {
+        <script>
+             strunit="@Model.unit"
+        </script>
+        }
+    }
+<script>
+function lookup_Material_unit(tenantid,course,department,stage,subject) {
+
+var sendFilterData = {
+	"tenantid":tenantid,
+"course":course,
+"department":department,
+"stage":stage,
+"subject":subject
+}
+
+$.ajax({
+url: '@Url.Action("lookup_Material_unit")',
+dataType: 'json',
+data: sendFilterData,
+success: function(data) {
+
+        if (data.length > 0) {
+            data = data.filter(item => item.unitname !== null);
+            data.sort((a, b) =>
+	            String(a.unitname).toLowerCase().localeCompare(String(b.unitname).toLowerCase()) 
+            );
+        }
+       var ddltarget_unit="#unit"
+	    $(ddltarget_unit).empty();
+		
+		$(ddltarget_unit).append("<option value=''>Choose</option>");
+
+
+		
+
+		$.each(data, function(index, optionDataInner) {
+
+				    if(strunit== optionDataInner.Unitid)
+					$(ddltarget_unit).append('<option selected value="' + optionDataInner.Unitid + '">' + optionDataInner.unitname+ '</option>')
+					else
+					$(ddltarget_unit).append('<option  value="' + optionDataInner.Unitid+ '">' + optionDataInner.unitname+ '</option>')
+
+
+		});
+
+		
+
+	
+},
+error: function(jqXHR, textStatus, errorThrown) {
+if (JSON.stringify(jqXHR.responseText) == "\"API Authorization failed\"")
+{
+swal({
+title: 'Failed!',
+text: jqXHR.responseText,
+type: 'error',
+buttonsStyling: false,
+confirmButtonClass: 'btn btn-primary',
+allowOutsideClick: false
+}).then(function() {
+window.location = "@Url.Action("AuthorizationFailed", "users")"
+}) 
+}
+else
+{
+swal({
+title: 'Contact Administrator !',
+text: jqXHR.responseText,
+type: 'error',
+buttonsStyling: false,
+confirmButtonClass: 'btn btn-primary'
+}) 
+}
+}
+})
+
+}
+</script>
+<script>
+						$(document).ready(function(){
+
+							lookup_Material_unit(str_tenantid,strcourse,strdepartment,strstage,strsubject)
+							$("#course,#department,#stage,#subject").change(function(){
+									 
+                                         
+									  
+									 
+									    lookup_Material_unit($("#tenantid").val(),$("#course").val(),$("#department").val(),$("#stage").val(),$("#subject").val()) 
+                                       
+							       
+
+
+							        })
+
+
+						})
+						
+						</script>
+
+
+<script>
+var strchapter;
+</script>
+    @if (Model != null)
+    {
+        if(Model.chapter != null && Model.chapter.ToString() != "")
+        {
+        <script>
+             strchapter="@Model.chapter"
+        </script>
+        }
+    }
+<script>
+function lookup_Material_chapter(tenantid,course,department,stage,subject,unit) {
+
+var sendFilterData = {
+	"tenantid":tenantid,
+"course":course,
+"department":department,
+"stage":stage,
+"subject":subject,
+"unit":unit
+}
+
+$.ajax({
+url: '@Url.Action("lookup_Material_chapter")',
+dataType: 'json',
+data: sendFilterData,
+success: function(data) {
+
+        if (data.length > 0) {
+            data = data.filter(item => item.chaptername !== null);
+            data.sort((a, b) =>
+	            String(a.chaptername).toLowerCase().localeCompare(String(b.chaptername).toLowerCase()) 
+            );
+        }
+       var ddltarget_chapter="#chapter"
+	    $(ddltarget_chapter).empty();
+		
+		$(ddltarget_chapter).append("<option value=''>Choose</option>");
+
+
+		
+
+		$.each(data, function(index, optionDataInner) {
+
+				    if(strchapter== optionDataInner.Chapterid)
+					$(ddltarget_chapter).append('<option selected value="' + optionDataInner.Chapterid + '">' + optionDataInner.chaptername+ '</option>')
+					else
+					$(ddltarget_chapter).append('<option  value="' + optionDataInner.Chapterid+ '">' + optionDataInner.chaptername+ '</option>')
+
+
+		});
+
+		
+
+	
+},
+error: function(jqXHR, textStatus, errorThrown) {
+if (JSON.stringify(jqXHR.responseText) == "\"API Authorization failed\"")
+{
+swal({
+title: 'Failed!',
+text: jqXHR.responseText,
+type: 'error',
+buttonsStyling: false,
+confirmButtonClass: 'btn btn-primary',
+allowOutsideClick: false
+}).then(function() {
+window.location = "@Url.Action("AuthorizationFailed", "users")"
+}) 
+}
+else
+{
+swal({
+title: 'Contact Administrator !',
+text: jqXHR.responseText,
+type: 'error',
+buttonsStyling: false,
+confirmButtonClass: 'btn btn-primary'
+}) 
+}
+}
+})
+
+}
+</script>
+<script>
+						$(document).ready(function(){
+
+							lookup_Material_chapter(str_tenantid,strcourse,strdepartment,strstage,strsubject,strunit)
+							$("#course,#department,#stage,#subject,#unit").change(function(){
+									 
+                                         
+									  
+									 
+									    lookup_Material_chapter($("#tenantid").val(),$("#course").val(),$("#department").val(),$("#stage").val(),$("#subject").val(),$("#unit").val()) 
+                                       
+							       
+
+
+							        })
+
+
+						})
+						
+						</script>
+
+
+<script>
+var strlessoninfo;
+</script>
+    @if (Model != null)
+    {
+        if(Model.lessoninfo != null && Model.lessoninfo.ToString() != "")
+        {
+        <script>
+             strlessoninfo="@Model.lessoninfo"
+        </script>
+        }
+    }
+<script>
+function lookup_Material_lessoninfo(tenantid,course,department,stage,subject,unit,chapter) {
+
+var sendFilterData = {
+	"tenantid":tenantid,
+"course":course,
+"department":department,
+"stage":stage,
+"subject":subject,
+"unit":unit,
+"chapter":chapter
+}
+
+$.ajax({
+url: '@Url.Action("lookup_Material_lessoninfo")',
+dataType: 'json',
+data: sendFilterData,
+success: function(data) {
+
+        if (data.length > 0) {
+            data = data.filter(item => item.lessonname !== null);
+            data.sort((a, b) =>
+	            String(a.lessonname).toLowerCase().localeCompare(String(b.lessonname).toLowerCase()) 
+            );
+        }
+       var ddltarget_lessoninfo="#lessoninfo"
+	    $(ddltarget_lessoninfo).empty();
+		
+		$(ddltarget_lessoninfo).append("<option value=''>Choose</option>");
+
+
+		
+
+		$.each(data, function(index, optionDataInner) {
+
+				    if(strlessoninfo== optionDataInner.Lessonid)
+					$(ddltarget_lessoninfo).append('<option selected value="' + optionDataInner.Lessonid + '">' + optionDataInner.lessonname+ '</option>')
+					else
+					$(ddltarget_lessoninfo).append('<option  value="' + optionDataInner.Lessonid+ '">' + optionDataInner.lessonname+ '</option>')
+
+
+		});
+
+		
+
+	
+},
+error: function(jqXHR, textStatus, errorThrown) {
+if (JSON.stringify(jqXHR.responseText) == "\"API Authorization failed\"")
+{
+swal({
+title: 'Failed!',
+text: jqXHR.responseText,
+type: 'error',
+buttonsStyling: false,
+confirmButtonClass: 'btn btn-primary',
+allowOutsideClick: false
+}).then(function() {
+window.location = "@Url.Action("AuthorizationFailed", "users")"
+}) 
+}
+else
+{
+swal({
+title: 'Contact Administrator !',
+text: jqXHR.responseText,
+type: 'error',
+buttonsStyling: false,
+confirmButtonClass: 'btn btn-primary'
+}) 
+}
+}
+})
+
+}
+</script>
+<script>
+						$(document).ready(function(){
+
+							lookup_Material_lessoninfo(str_tenantid,strcourse,strdepartment,strstage,strsubject,strunit,strchapter)
+							$("#course,#department,#stage,#subject,#unit,#chapter").change(function(){
+									 
+                                         
+									  
+									 
+									    lookup_Material_lessoninfo($("#tenantid").val(),$("#course").val(),$("#department").val(),$("#stage").val(),$("#subject").val(),$("#unit").val(),$("#chapter").val()) 
+                                       
+							       
+
+
+							        })
+
+
+						})
+						
+						</script>
+
+<script>
+					$(document).ready(function () {
+						 
+						$("#tenantid").change(function(){
+								 lookup_Material_course($("#tenantid").val())
+lookup_Material_department($("#tenantid").val(),$("#course").val())
+lookup_Material_stage($("#tenantid").val(),$("#course").val(),$("#department").val())
+lookup_Material_subject($("#tenantid").val(),$("#course").val(),$("#department").val(),$("#stage").val())
+lookup_Material_unit($("#tenantid").val(),$("#course").val(),$("#department").val(),$("#stage").val(),$("#subject").val())
+lookup_Material_chapter($("#tenantid").val(),$("#course").val(),$("#department").val(),$("#stage").val(),$("#subject").val(),$("#unit").val())
+lookup_Material_lessoninfo($("#tenantid").val(),$("#course").val(),$("#department").val(),$("#stage").val(),$("#subject").val(),$("#unit").val(),$("#chapter").val())
+
+						})
+					
+
+					});
+					</script>
+
+<script>
+
+function lookup_change_Material_lessoninfo(Lessonid)
+{
+$.ajax({
+url: '@Url.Action("lookup_change_Material_lessoninfo")',
+dataType: 'json',
+data:{'Lessonid':Lessonid },
+success: function(data) {
+ 
+		 if(data.length >0)
+		 {
+				$("#lessoncontent").val(data[0].lessoncontent)
+$("#lessoncontent").addClass('form-control--active')
+
+                
+
+	     }else{
+
+			 $("#lessoncontent").val('')
+$("#lessoncontent").removeClass('form-control--active')
+
+            
+		 }
+ 
+
+},
+error: function(jqXHR, textStatus, errorThrown) {
+if (JSON.stringify(jqXHR.responseText) == "\"API Authorization failed\"")
+{
+swal({
+title: 'Failed!',
+text: jqXHR.responseText,
+type: 'error',
+buttonsStyling: false,
+confirmButtonClass: 'btn btn-primary',
+allowOutsideClick: false
+}).then(function() {
+window.location = "@Url.Action("AuthorizationFailed", "users")"
+}) 
+}
+else
+{
+swal({
+title: 'Contact Administrator !',
+text: jqXHR.responseText,
+type: 'error',
+buttonsStyling: false,
+confirmButtonClass: 'btn btn-primary'
+}) 
+}
+}
+})
+
+			  }
+
+
+$(document).ready(function () {
+
+	$("#lessoninfo").change(function(){
+
+			lookup_change_Material_lessoninfo($(this).val())
+			$("#lessoncontent").prop('disabled', true)
+
+
+	})
+
+
+})
+</script>
+
+

@@ -1,0 +1,978 @@
+﻿@using Microsoft.AspNetCore.Http
+@using System.Text.Json;
+@inject IHttpContextAccessor HttpContextAccessor
+@using Admin
+@model SyllabusPro.Models.MaterialModel
+
+@{
+    ViewData["Title"] = @Resource.addmaterial;
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<style>
+    #btnGenerateScript:hover {
+        background-color: hotpink;
+        border-color: #03a9f4;
+    }
+
+    #btnGenerateTranscript:hover {
+        background-color: hotpink;
+        border-color: #007bff;
+    }
+</style>
+
+@using (Html.BeginForm("Add_Material", "Material", FormMethod.Post, new { enctype = "multipart/form-data", @id = "formId" }))
+{
+    <div class="card card-block contCard">
+        <div class="mobileHeader">
+            <div class="row">
+                <div class="col-sm-12 col-xs-12">
+                    <h4 class="formHdr">@Resource.addmaterial</h4>
+                </div>
+            </div>
+        </div>
+
+        @if (ViewData["message"] != null)
+        {
+            <div class="row">
+                <div class="col-sm-12 col-xs-12">
+                    <div class="alert alert-danger alert-dismissible">
+                        <button type="button" class="close" data-dismiss="alert" aria-label="Close"><span aria-hidden="true">x</span></button>
+                        Info: @ViewData["message"]
+                    </div>
+                </div>
+            </div>
+        }
+
+        <div class="">
+            <div class="card-block">
+                @Html.HiddenFor(m => m.Materialid)
+                <input type="hidden" id="projectId" />
+                @{
+                    var actionName = Model != null && Model.Materialid != Guid.Empty ? "Add_Material" : "Add_Material";
+                }
+                <input type="hidden" name="craftmyapp_actionmethodname" value="@actionName" />
+
+                <div class="row">
+                    <div class="col-sm-3 col-xs-12 p-2 tenantSection">
+                        <div>
+                            <div class="form-group form-group--float-above my-3">
+                                <label for="tenantid" class="tenant_display tenant_label">@Resource.tenantdisplayname</label>
+                                <select name="tenantid" id="tenantid" class="form-control tenant_display"></select>
+                                <i class="form-group__bar"></i>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-sm-12 col-xs-12 mt-3 Info_craftmyapp_container">
+                        <div class="card card-blue card-section cma_section_band list_card_section list_card_tablet">
+                            <div class="card-head"><header>@Resource.info</header></div>
+                            <div class="card-body card-container-Padding-NoShadow">
+                                <div class="row">
+                                    <div class="col-sm-3 col-xs-12 p-2 course_craftmyapp_container">
+                                        <div>
+                                            <div class="form-group form-group--float-above my-3">
+                                                <label for="course">@Resource.material_course</label>
+                                                <select name="course" id="course" class="form-control"></select>
+                                            </div>
+                                            @Html.ValidationMessageFor(model => model.course)
+                                        </div>
+                                    </div>
+                                    <div class="col-sm-3 col-xs-12 p-2 department_craftmyapp_container">
+                                        <div>
+                                            <div class="form-group form-group--float-above my-3">
+                                                <label for="department">@Resource.material_department</label>
+                                                <select name="department" id="department" class="form-control"></select>
+                                            </div>
+                                            @Html.ValidationMessageFor(model => model.department)
+                                        </div>
+                                    </div>
+                                    <div class="col-sm-3 col-xs-12 p-2 stage_craftmyapp_container">
+                                        <div>
+                                            <div class="form-group form-group--float-above my-3">
+                                                <label for="stage">@Resource.material_stage</label>
+                                                <select name="stage" id="stage" class="form-control"></select>
+                                            </div>
+                                            @Html.ValidationMessageFor(model => model.stage)
+                                        </div>
+                                    </div>
+                                    <div class="col-sm-3 col-xs-12 p-2 subject_craftmyapp_container">
+                                        <div>
+                                            <div class="form-group form-group--float-above my-3">
+                                                <label for="subject">@Resource.material_subject</label>
+                                                <select name="subject" id="subject" class="form-control"></select>
+                                            </div>
+                                            @Html.ValidationMessageFor(model => model.subject)
+                                        </div>
+                                    </div>
+                                    <div class="col-sm-3 col-xs-12 p-2 unit_craftmyapp_container">
+                                        <div>
+                                            <div class="form-group form-group--float-above my-3">
+                                                <label for="unit">@Resource.material_unit</label>
+                                                <select name="unit" id="unit" class="form-control"></select>
+                                            </div>
+                                            @Html.ValidationMessageFor(model => model.unit)
+                                        </div>
+                                    </div>
+                                    <div class="col-sm-3 col-xs-12 p-2 chapter_craftmyapp_container">
+                                        <div>
+                                            <div class="form-group form-group--float-above my-3">
+                                                <label for="chapter">@Resource.material_chapter</label>
+                                                <select name="chapter" id="chapter" class="form-control"></select>
+                                            </div>
+                                            @Html.ValidationMessageFor(model => model.chapter)
+                                        </div>
+                                    </div>
+                                    <div class="col-sm-3 col-xs-12 p-2 lessoninfo_craftmyapp_container">
+                                        <div>
+                                            <div class="form-group form-group--float-above my-3">
+                                                <label for="lessoninfo">@Resource.material_lessoninfo</label>
+                                                <select name="lessoninfo" id="lessoninfo" class="form-control"></select>
+                                            </div>
+                                            @Html.ValidationMessageFor(model => model.lessoninfo)
+                                        </div>
+                                    </div>
+                                    <div class="col-sm-12 col-xs-12 p-2 lessoncontent_craftmyapp_container">
+                                        <div>
+                                            <div class="form-group form-group--float-above my-3">
+                                                <label for="lessoncontent">@Resource.material_lessoncontent</label>
+                                                @Html.TextAreaFor(m => m.lessoncontent, new { @class = "form-control form-control-lg mahat_transliterate" })
+                                                <i class="form-group__bar"></i>
+                                            </div>
+                                            @Html.ValidationMessageFor(model => model.lessoncontent)
+                                        </div>
+                                    </div>
+
+                                    <div class="col-12 p-2">
+                                        <div class="d-flex justify-content-end align-items-center">
+                                            <button type="button" id="btnGenerateScript" class="btn btn-info mr-2">
+                                                <span class="btn-text">Generate Script</span>
+                                                <span class="spinner-border spinner-border-sm d-none" role="status" aria-hidden="true"></span>
+                                            </button>
+                                            <button type="button" id="btnGenerateTranscript" class="btn btn-primary" disabled>
+                                                <span class="btn-text">Generate Transcript</span>
+                                                <span class="spinner-border spinner-border-sm d-none" role="status" aria-hidden="true"></span>
+                                            </button>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-sm-12 col-xs-12 mt-3 GeneratedScriptInfo_craftmyapp_container">
+                        <div class="card card-blue card-section cma_section_band list_card_section list_card_tablet">
+                            <div class="card-head"><header>@Resource.generatedscriptinfo</header></div>
+                            <div class="card-body card-container-Padding-NoShadow">
+                                <div class="row">
+                                    <div class="col-sm-12 col-xs-12 p-2 slidescript_craftmyapp_container">
+                                        <div>
+                                            <div class="form-group form-group--float-above my-3">
+                                                <label for="slidescript">@Resource.material_slidescript <b class="iconRed">*</b></label>
+                                                @Html.TextAreaFor(m => m.slidescript, new { @class = "form-control form-control-lg mahat_transliterate required" })
+                                                <i class="form-group__bar"></i>
+                                            </div>
+                                            @Html.ValidationMessageFor(model => model.slidescript)
+                                        </div>
+                                    </div>
+                                    <div class="col-sm-12 col-xs-12 p-2 humanizedscript_craftmyapp_container">
+                                        <div>
+                                            <div class="form-group form-group--float-above my-3">
+                                                <label for="humanizedscript">@Resource.material_humanizedscript <b class="iconRed">*</b></label>
+                                                @Html.TextAreaFor(m => m.humanizedscript, new { @class = "form-control form-control-lg mahat_transliterate required" })
+                                                <i class="form-group__bar"></i>
+                                            </div>
+                                            @Html.ValidationMessageFor(model => model.humanizedscript)
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-sm-12 col-xs-12 mt-3 Content_craftmyapp_container">
+                        <div class="card card-blue card-section cma_section_band list_card_section list_card_tablet">
+                            <div class="card-head"><header>@Resource.content</header></div>
+                            <div class="card-body card-container-Padding-NoShadow">
+                                <div class="row">
+                                    <div class="col-sm-3 col-xs-12 p-2 genimage_craftmyapp_container">
+                                        <div>
+                                            <div class="form-group form-group--float-above my-3">
+                                                <label for="genimage">@Resource.material_genimage <b class="iconRed">*</b></label>
+                                                <div class="input-file">
+                                                    <input type="hidden" id="genimage_existing" name="genimage_existing">
+                                                    <input type="file" multiple accept="image/*" id="genimage" name="genimage" class="attachments">
+                                                    <label for="genimage">Browse</label>
+                                                    <span class="genimagefilebtn filebtn"></span>
+                                                    <div id="attachmentDisp" href="">
+                                                        <span id="genimageshowFiles" class="btn-sm btn-default showFiles" data-toggle="modal" data-target="#genimageModalotherdocuments"></span>
+                                                    </div>
+                                                </div>
+                                                <div class="modal-content uploaded_files" id="genimageModalotherdocuments">
+                                                    <div class="modal-header"><h4 class="modal-title"><img src="~/images/upload-file.png" alt="file" /><span>Uploaded Files</span></h4><button type="button" class="close" data-dismiss="modal">&times;</button></div>
+                                                    <div class="modal-body"><div id="genimageAttachedFiles"><table id="genimagefilesTab" class="table table-striped"></table></div></div>
+                                                    <div class="modal-footer"><button type="button" class="btn btn-sm btn-default" data-dismiss="modal">Close</button></div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="col-sm-3 col-xs-12 p-2 audio_craftmyapp_container">
+                                        <div>
+                                            <div class="form-group form-group--float-above my-3">
+                                                <label for="audio">@Resource.material_audio <b class="iconRed">*</b></label>
+                                                <div class="input-file">
+                                                    <input type="hidden" id="audio_existing" name="audio_existing">
+                                                    <input type="file" multiple accept="audio/*,audio/mp4" id="audio" name="audio" class="attachments">
+                                                    <label for="audio">Browse</label>
+                                                    <span class="audiofilebtn filebtn"></span>
+                                                    <div id="attachmentDisp" href="">
+                                                        <span id="audioshowFiles" class="btn-sm btn-default showFiles" data-toggle="modal" data-target="#audioModalotherdocuments"></span>
+                                                    </div>
+                                                </div>
+                                                <div class="modal-content uploaded_files" id="audioModalotherdocuments">
+                                                    <div class="modal-header"><h4 class="modal-title"><img src="~/images/upload-file.png" alt="file" /><span>Uploaded Files</span></h4><button type="button" class="close" data-dismiss="modal">&times;</button></div>
+                                                    <div class="modal-body"><div id="audioAttachedFiles"><table id="audiofilesTab" class="table table-striped"></table></div></div>
+                                                    <div class="modal-footer"><button type="button" class="btn btn-sm btn-default" data-dismiss="modal">Close</button></div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="col-sm-3 col-xs-12 p-2 video_craftmyapp_container">
+                                        <div>
+                                            <div class="form-group form-group--float-above my-3">
+                                                <label for="video">@Resource.material_video <b class="iconRed">*</b></label>
+                                                <div class="input-file">
+                                                    <input type="hidden" id="video_existing" name="video_existing">
+                                                    <input type="file" multiple accept="video/*" id="video" name="video" class="attachments">
+                                                    <label for="video">Browse</label>
+                                                    <span class="videofilebtn filebtn"></span>
+                                                    <div id="attachmentDisp" href="">
+                                                        <span id="videoshowFiles" class="btn-sm btn-default showFiles" data-toggle="modal" data-target="#videoModalotherdocuments"></span>
+                                                    </div>
+                                                </div>
+                                                <div class="modal-content uploaded_files" id="videoModalotherdocuments">
+                                                    <div class="modal-header"><h4 class="modal-title"><img src="~/images/upload-file.png" alt="file" /><span>Uploaded Files</span></h4><button type="button" class="close" data-dismiss="modal">&times;</button></div>
+                                                    <div class="modal-body"><div id="videoAttachedFiles"><table id="videofilesTab" class="table table-striped"></table></div></div>
+                                                    <div class="modal-footer"><button type="button" class="btn btn-sm btn-default" data-dismiss="modal">Close</button></div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card-block">
+                    <button type="button" onclick="window.history.back()" class="btn btn-secondary cma_cancel_button waves-effect">@Resource.back</button>
+                    <button type="button" id="btnSubmit" class="btn cma_primary_button cma_save_button waves-effect pull-right">@Resource.addmaterial</button>
+                </div>
+            </div>
+        </div>
+    </div>
+}
+
+<link href="~/components/jquery-colorbox/colorbox.css" rel="stylesheet" />
+<script src="~/components/jquery-colorbox/jquery.colorbox.js"></script>
+
+<script>
+    var str_tenantid, strcourse, strdepartment, strstage, strsubject, strunit, strchapter, strlessoninfo;
+    var posturl = '';
+</script>
+
+@if (Model != null)
+{
+    <script>
+        str_tenantid = @Html.Raw(Json.Serialize(Model.tenantid));
+        strcourse = @Html.Raw(Json.Serialize(Model.course));
+        strdepartment = @Html.Raw(Json.Serialize(Model.department));
+        strstage = @Html.Raw(Json.Serialize(Model.stage));
+        strsubject = @Html.Raw(Json.Serialize(Model.subject));
+        strunit = @Html.Raw(Json.Serialize(Model.unit));
+        strchapter = @Html.Raw(Json.Serialize(Model.chapter));
+        strlessoninfo = @Html.Raw(Json.Serialize(Model.lessoninfo));
+
+        posturl = '@Url.Action("Update_Material")';
+        $(document).ready(function() { $("#btnSubmit").html("@Resource.updatematerial"); });
+    </script>
+    ViewData["Title"] = @Resource.updatematerial;
+}
+else
+{
+    <script>
+        posturl = '@Url.Action("Add_Material")';
+    </script>
+}
+
+<script>
+    $(document).ready(function () {
+        $("#lessoncontent").prop('disabled', true);
+        var validator = $("#formId").validate({ /* validation rules */ });
+
+        $("#btnSubmit").click(function() {
+            $("#lessoncontent").prop('disabled', false);
+            if ($("#formId").valid()) {
+                $(".page-loader").show();
+                var formdata = new FormData($('#formId')[0]);
+
+                // Append files to form data
+                (genimageUploader.getSelectedFiles() || []).forEach(f => formdata.append('genimage', f));
+                (audioUploader.getSelectedFiles() || []).forEach(f => formdata.append('audio', f));
+                (videoUploader.getSelectedFiles() || []).forEach(f => formdata.append('video', f));
+
+                $.ajax({
+                    url: posturl,
+                    type: 'POST',
+                    processData: false,
+                    contentType: false,
+                    data: formdata,
+                    success: function(data) {
+                        if (data === "Success") {
+                            var actions = getAutho("Material", "list");
+                            if (actions) {
+                                window.location = '@Url.Action("ACTION", "Material")'.replace("ACTION", actions.actionmethodname);
+                            }
+                        } else { swal({ title: "Error!", text: data, type: "error" }); }
+                    },
+                    error: function(jqXHR) { swal({ title: 'Error!', text: jqXHR.responseText, type: 'error' }); },
+                    complete: function() { $(".page-loader").hide(); }
+                });
+            } else {
+                validator.focusInvalid();
+                swal({ title: 'Validation Failed!', text: "Please check your entry.", type: 'error' });
+            }
+        });
+    });
+</script>
+
+<script>
+    $(document).ready(function () {
+        function populateDropdown(selector, data, valueField, textField, selectedValue) {
+            var ddl = $(selector);
+            ddl.empty().append($("<option>", { value: '', text: 'Choose' }));
+            if (data && Array.isArray(data)) {
+                data.forEach(function (item) {
+                    ddl.append($("<option>", { value: item[valueField], text: item[textField] }));
+                });
+            }
+            if (selectedValue) { ddl.val(selectedValue); }
+        }
+
+        // The master function to load all dropdowns in sequence
+        function initializeLookups() {
+            var tenant = str_tenantid;
+            // Chain the AJAX calls to ensure they load in order
+            $.get('@Url.Action("lookup_Material_course")', { tenantid: tenant }, function(data) {
+                populateDropdown('#course', JSON.parse(data), 'Courseid', 'coursename', strcourse);
+                $.get('@Url.Action("lookup_Material_department")', { tenantid: tenant, course: strcourse }, function(data) {
+                    populateDropdown('#department', JSON.parse(data), 'Departmentid', 'departmentname', strdepartment);
+                    $.get('@Url.Action("lookup_Material_stage")', { tenantid: tenant, course: strcourse, department: strdepartment }, function(data) {
+                        populateDropdown('#stage', JSON.parse(data), 'Stageid', 'leveltype', strstage);
+                        $.get('@Url.Action("lookup_Material_subject")', { tenantid: tenant, course: strcourse, department: strdepartment, stage: strstage }, function(data) {
+                            populateDropdown('#subject', JSON.parse(data), 'Subjectid', 'subjectname', strsubject);
+                            $.get('@Url.Action("lookup_Material_unit")', { tenantid: tenant, course: strcourse, department: strdepartment, stage: strstage, subject: strsubject }, function(data) {
+                                populateDropdown('#unit', JSON.parse(data), 'Unitid', 'unitname', strunit);
+                                $.get('@Url.Action("lookup_Material_chapter")', { tenantid: tenant, course: strcourse, department: strdepartment, stage: strstage, subject: strsubject, unit: strunit }, function(data) {
+                                    populateDropdown('#chapter', JSON.parse(data), 'Chapterid', 'chaptername', strchapter);
+                                    $.get('@Url.Action("lookup_Material_lessoninfo")', { tenantid: tenant, course: strcourse, department: strdepartment, stage: strstage, subject: strsubject, unit: strunit, chapter: strchapter }, function(data) {
+                                        populateDropdown('#lessoninfo', JSON.parse(data), 'Lessonid', 'lessonname', strlessoninfo);
+                                        // ✅ This is the fix: After the final dropdown is loaded, fetch the lesson content.
+                                        if(strlessoninfo) {
+                                            lookup_change_Material_lessoninfo(strlessoninfo);
+                                        }
+                                    });
+                                });
+                            });
+                        });
+                    });
+                });
+            });
+        }
+
+        function lookup_change_Material_lessoninfo(lessonid) {
+            if (!lessonid) return;
+            $.ajax({
+                url: '@Url.Action("lookup_change_Material_lessoninfo")',
+                dataType: 'json',
+                data: { 'Lessonid': lessonid },
+                success: function (data) {
+                    if (data && data.length > 0) {
+                        $("#lessoncontent").val(data[0].lessoncontent).addClass('form-control--active');
+                    }
+                }
+            });
+        }
+
+        // Initial load
+        initializeLookups();
+
+        // Bind change events
+        $('#course, #department, #stage, #subject, #unit, #chapter').change(function() { initializeLookups(); });
+        $('#lessoninfo').change(function() { lookup_change_Material_lessoninfo($(this).val()); });
+    });
+</script>
+
+<script>
+    var genimageUploader, audioUploader, videoUploader;
+    $(document).ready(function() {
+        function setupFileUpload(inputId, filesTabId, fileBtnClass, attachmentsVar, existingInputId) {
+            var fileInput = document.getElementById(inputId);
+            var filesTab = $('#' + filesTabId);
+            var uploaderName = document.querySelector("." + fileBtnClass);
+            var selectedFiles = [];
+            var existingFiles = window[attachmentsVar] || [];
+
+            function renderFileList(list, isNew) {
+                var fileType = isNew ? 'newFile' : 'existingFile';
+                filesTab.find('tr.' + fileType).remove();
+                for (var i = 0; i < list.length; i++) {
+                    var file = list[i];
+                    var fileName = isNew ? file.name : file;
+                    var fileUrl = isNew ? URL.createObjectURL(file) : fileName;
+                    var iconClass = getIconClass(fileName);
+                    var displayName = fileName.substring(fileName.lastIndexOf('/') + 1);
+                    var row = $('<tr>').attr('class', fileType);
+                    row.append($('<td>').addClass('ico_lst').html('<img src="' + vBaseurl + iconClass + '" alt="icon"/>'));
+                    row.append($('<td>').addClass('cont_lst').html('<a href="' + fileUrl + '" target="_blank" title="' + fileName + '"><span>' + displayName + '</span></a>'));
+                    row.append($('<td>').addClass('delete_lst').html('<span class="btn btn-sm deleteAttach"><img src="' + vBaseurl + '/images/delete.png" alt="icon"></span>').on('click', { index: i }, isNew ? deleteNewFile : deleteExistingFile));
+                    filesTab.append(row);
+                }
+            }
+
+            function updateFileCount() { uploaderName.innerHTML = selectedFiles.length + existingFiles.length + ' files selected'; }
+            function deleteExistingFile(e) { existingFiles.splice(e.data.index, 1); $('#' + existingInputId).val(existingFiles.join('|')); renderFileList(existingFiles, false); updateFileCount(); }
+            function deleteNewFile(e) { selectedFiles.splice(e.data.index, 1); renderFileList(selectedFiles, true); updateFileCount(); }
+
+            fileInput.addEventListener('change', function(e) { selectedFiles.push(...e.target.files); renderFileList(selectedFiles, true); updateFileCount(); });
+
+            renderFileList(existingFiles, false);
+            updateFileCount();
+
+            return { getSelectedFiles: function() { return selectedFiles; } };
+        }
+
+        genimageuploaded_attachments = (@Html.Raw(Json.Serialize(Model?.genimage)) || "''").split('|').filter(Boolean);
+        audiouploaded_attachments = (@Html.Raw(Json.Serialize(Model?.audio)) || "''").split('|').filter(Boolean);
+        videouploaded_attachments = (@Html.Raw(Json.Serialize(Model?.video)) || "''").split('|').filter(Boolean);
+
+        genimageUploader = setupFileUpload('genimage', 'genimagefilesTab', 'genimagefilebtn', 'genimageuploaded_attachments', 'genimage_existing');
+        audioUploader = setupFileUpload('audio', 'audiofilesTab', 'audiofilebtn', 'audiouploaded_attachments', 'audio_existing');
+        videoUploader = setupFileUpload('video', 'videofilesTab', 'videofilebtn', 'videouploaded_attachments', 'video_existing');
+    });
+</script>
+
+<script>
+    $(document).ready(function() {
+        // Define your API's base URL here
+        const apiBaseUrl = "https://localhost:5001";
+
+        function toggleButtonLoading(button, isLoading) {
+            button.prop('disabled', isLoading);
+            button.find('.btn-text').toggleClass('d-none', isLoading);
+            button.find('.spinner-border').toggleClass('d-none', !isLoading);
+        }
+
+        $('#btnGenerateScript').on('click', function() {
+            var lessonContent = $('#lessoncontent').val();
+            var button = $(this);
+            if (!lessonContent || lessonContent.trim() === '') {
+                swal('Topic is empty', 'Please select a lesson to populate the content first.', 'warning');
+                return;
+            }
+            toggleButtonLoading(button, true);
+            $.ajax({
+                // ✅ FIX: Use the full API URL
+                url: apiBaseUrl + '/api/content-structure',
+                type: 'POST',
+                contentType: 'application/json',
+                data: JSON.stringify({ topic: lessonContent }),
+                success: function(data) {
+                    $('#projectId').val(data.projectId);
+                    $('#slidescript').val(data.script).addClass('form-control--active').trigger('change').valid();
+                    swal('Success!', 'Script has been generated.', 'success');
+                    $('#btnGenerateTranscript').prop('disabled', false);
+                },
+                error: function(xhr) {
+                    var errorMsg = xhr.responseJSON ? (xhr.responseJSON.detail || xhr.responseJSON.error) : 'Could not connect to the server.';
+                    swal('Error', errorMsg, 'error');
+                },
+                complete: function() { toggleButtonLoading(button, false); }
+            });
+        });
+
+        $('#btnGenerateTranscript').on('click', function() {
+            var projectId = $('#projectId').val();
+            var button = $(this);
+            if (!projectId) {
+                swal('Project ID Missing', 'Please generate the script first.', 'warning');
+                return;
+            }
+            toggleButtonLoading(button, true);
+            $.ajax({
+                
+                url: `${apiBaseUrl}/api/make-transcript?projectId=${projectId}`,
+                type: 'POST',
+                success: function() {
+                    $.ajax({
+                        // ✅ FIX: Use the full API URL
+                        url: `${apiBaseUrl}/api/transcript-content?projectId=${projectId}`,
+                        type: 'GET',
+                        success: function(data) {
+                             $('#humanizedscript').val(data.transcriptContent).addClass('form-control--active').trigger('change').valid();
+                             swal('Success!', 'Transcript has been generated.', 'success');
+                        },
+                        error: function(xhr) {
+                             var errorMsg = xhr.responseJSON ? (xhr.responseJSON.detail || xhr.responseJSON.error) : 'Could not fetch the transcript.';
+                             swal('Error', errorMsg, 'error');
+                        },
+                        complete: function() { toggleButtonLoading(button, false); }
+                    });
+                },
+                error: function(xhr) {
+                    var errorMsg = xhr.responseJSON ? (xhr.responseJSON.detail || xhr.responseJSON.error) : 'Could not start transcript generation.';
+                    swal('Error', errorMsg, 'error');
+                    toggleButtonLoading(button, false);
+                }
+            });
+        });
+    });
+</script>
+
+@*  
+@using Microsoft.AspNetCore.Http
+@using System.Text.Json
+@inject IHttpContextAccessor HttpContextAccessor
+@using Admin
+@model SyllabusPro.Models.MaterialModel
+@{
+    ViewData["Title"] = Model != null && Model.Materialid != Guid.Empty ? Resource.updatematerial : Resource.addmaterial;
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<style>
+    #btnGenerateScript:hover,
+    #btnGenerateTranscript:hover,
+    .media-generation-buttons .btn:hover {
+        color: white !important;
+        background-color: darkviolet !important;
+        border-color: black !important;
+    }
+
+    .spinner-border-sm {
+        width: 1rem;
+        height: 1rem;
+        border-width: 0.15em;
+    }
+
+    .media-generation-buttons .btn {
+        margin-right: 8px;
+        margin-bottom: 8px;
+    }
+</style>
+
+@using (Html.BeginForm(Model != null && Model.Materialid != Guid.Empty ? "Update_Material" : "Add_Material", "Material", FormMethod.Post, new { enctype = "multipart/form-data", @id = "formId" }))
+{
+    <div class="card card-block contCard">
+        <div class="mobileHeader"><h4 class="formHdr">@ViewData["Title"]</h4></div>
+
+        <div class="card-block">
+            @Html.HiddenFor(m => m.Materialid)
+            <input type="hidden" id="projectId" value="@Model?.projectId" />
+            <input type="hidden" name="craftmyapp_actionmethodname" value="@(Model != null && Model.Materialid != Guid.Empty ? "Update_Material" : "Add_Material")" />
+
+            <div class="row">
+                <div class="col-sm-12 mt-3">
+                    <div class="card card-blue card-section">
+                        <div class="card-head"><header>@Resource.info</header></div>
+                        <div class="card-body">
+                            <div class="row">
+                                <div class="col-sm-3 p-2"><div class="form-group my-3"><label>@Resource.material_course</label><select name="course" id="course" class="form-control"></select></div></div>
+                                <div class="col-sm-3 p-2"><div class="form-group my-3"><label>@Resource.material_department</label><select name="department" id="department" class="form-control"></select></div></div>
+                                <div class="col-sm-3 p-2"><div class="form-group my-3"><label>@Resource.material_stage</label><select name="stage" id="stage" class="form-control"></select></div></div>
+                                <div class="col-sm-3 p-2"><div class="form-group my-3"><label>@Resource.material_subject</label><select name="subject" id="subject" class="form-control"></select></div></div>
+                                <div class="col-sm-3 p-2"><div class="form-group my-3"><label>@Resource.material_unit</label><select name="unit" id="unit" class="form-control"></select></div></div>
+                                <div class="col-sm-3 p-2"><div class="form-group my-3"><label>@Resource.material_chapter</label><select name="chapter" id="chapter" class="form-control"></select></div></div>
+                                <div class="col-sm-3 p-2"><div class="form-group my-3"><label>@Resource.material_lessoninfo</label><select name="lessoninfo" id="lessoninfo" class="form-control"></select></div></div>
+                                <div class="col-sm-12 p-2">
+                                    <div class="form-group my-3">
+                                        <label>@Resource.material_lessoncontent</label>
+                                        @Html.TextAreaFor(m => m.lessoncontent, new { @class = "form-control", rows = "4", disabled = "disabled" })
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-12 mt-3 d-flex justify-content-end">
+                    <button type="button" id="btnGenerateScript" class="btn btn-info"><span class="btn-text">Generate Script</span><span class="spinner-border spinner-border-sm d-none"></span></button>
+                </div>
+
+                <div class="col-sm-12 mt-3">
+                    <div class="card card-blue card-section">
+                        <div class="card-head"><header>@Resource.generatedscriptinfo</header></div>
+                        <div class="card-body">
+                            <div class="form-group"><label>@Resource.material_slidescript <b class="iconRed">*</b></label>@Html.TextAreaFor(m => m.slidescript, new { @class = "form-control required", rows = "6" })</div>
+                            <div class="form-group mt-3"><label>@Resource.material_humanizedscript <b class="iconRed">*</b></label>@Html.TextAreaFor(m => m.humanizedscript, new { @class = "form-control required", rows = "6" })</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-12 mt-3 media-generation-buttons">
+                    <div class="d-flex flex-wrap align-items-center">
+                        <button type="button" id="btnGenerateTranscript" class="btn btn-primary" disabled><span class="btn-text">Generate Transcript</span><span class="spinner-border spinner-border-sm d-none"></span></button>
+                        <button type="button" id="btnGenerateImage" class="btn btn-warning" disabled><span class="btn-text">Generate Image</span><span class="spinner-border spinner-border-sm d-none"></span></button>
+                        <button type="button" id="btnGenerateSlideImage" class="btn btn-warning" disabled><span class="btn-text">Generate Slide Image</span><span class="spinner-border spinner-border-sm d-none"></span></button>
+                        <button type="button" id="btnGenerateAudio" class="btn btn-success" disabled><span class="btn-text">Generate Audio</span><span class="spinner-border spinner-border-sm d-none"></span></button>
+                        <button type="button" id="btnBuildVideo" class="btn btn-danger" disabled><span class="btn-text">Generate Video</span><span class="spinner-border spinner-border-sm d-none"></span></button>
+                    </div>
+                </div>
+
+                <div class="col-sm-12 mt-3">
+                    <div class="card card-blue card-section">
+                        <div class="card-head"><header>@Resource.content</header></div>
+                        <div class="card-body">
+                            <div class="row">
+                                <div class="col-sm-4 p-2">
+                                    <label>@Resource.material_genimage</label>
+                                    <div class="input-file"><input type="hidden" id="genimage_existing" name="genimage_existing" value="@Model?.genimage" /><input type="file" multiple accept="image/*" id="genimage" name="genimage" class="attachments"><label for="genimage">Browse</label><span class="genimagefilebtn filebtn"></span><span class="btn-sm showFiles" data-toggle="modal" data-target="#genimageModal"></span></div>
+                                </div>
+                                <div class="col-sm-4 p-2">
+                                    <label>@Resource.material_audio</label>
+                                    <div class="input-file"><input type="hidden" id="audio_existing" name="audio_existing" value="@Model?.audio" /><input type="file" multiple accept="audio/*" id="audio" name="audio" class="attachments"><label for="audio">Browse</label><span class="audiofilebtn filebtn"></span><span class="btn-sm showFiles" data-toggle="modal" data-target="#audioModal"></span></div>
+                                </div>
+                                <div class="col-sm-4 p-2">
+                                    <label>@Resource.material_video</label>
+                                    <div class="input-file"><input type="hidden" id="video_existing" name="video_existing" value="@Model?.video" /><input type="file" multiple accept="video/*" id="video" name="video" class="attachments"><label for="video">Browse</label><span class="videofilebtn filebtn"></span><span class="btn-sm showFiles" data-toggle="modal" data-target="#videoModal"></span></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card-block mt-4">
+                <button type="button" onclick="window.history.back()" class="btn btn-secondary">@Resource.back</button>
+                <button type="button" id="btnSubmit" class="btn btn-primary pull-right">@ViewData["Title"]</button>
+            </div>
+        </div>
+    </div>
+}
+
+<script>
+    // --- CONSOLIDATED SCRIPT FOR ADD/UPDATE MATERIAL ---
+    var posturl = '', strcourse, strdepartment, strstage, strsubject, strunit, strchapter, strlessoninfo;
+    var genimageUploader, audioUploader, videoUploader;
+
+    @if (Model != null && Model.Materialid != Guid.Empty)
+    {
+            <text>
+            strcourse = @Html.Raw(Json.Serialize(Model.course));
+            strdepartment = @Html.Raw(Json.Serialize(Model.department));
+            strstage = @Html.Raw(Json.Serialize(Model.stage));
+            strsubject = @Html.Raw(Json.Serialize(Model.subject));
+            strunit = @Html.Raw(Json.Serialize(Model.unit));
+            strchapter = @Html.Raw(Json.Serialize(Model.chapter));
+            strlessoninfo = @Html.Raw(Json.Serialize(Model.lessoninfo));
+            posturl = '@Url.Action("Update_Material")';
+            </text>
+    }
+    else
+    {
+            <text>posturl = '@Url.Action("Add_Material")';</text>
+    }
+
+    $(document).ready(function () {
+        const apiBaseUrl = "https://localhost:5001";
+        const projectIdInput = $('#projectId');
+
+        initializeLookups();
+        setupAllFileUploaders();
+
+        // --- EVENT HANDLERS ---
+        $('#btnGenerateScript').on('click', function() {
+            const lessonContent = $('#lessoncontent').val();
+            if (!lessonContent.trim()) {
+                swal('Content Missing', 'Please select a lesson to populate the content first.', 'warning');
+                return;
+            }
+            const button = $(this);
+            toggleButtonLoading(button, true);
+            $.ajax({
+                url: `${apiBaseUrl}/api/content-structure`, type: 'POST', contentType: 'application/json',
+                data: JSON.stringify({ topic: lessonContent }),
+                success: function(data) {
+                    projectIdInput.val(data.projectId);
+                    $('#slidescript').val(data.script).addClass('form-control--active').trigger('change').valid();
+                    swal('Success!', 'Script has been generated.', 'success');
+                    $('#btnGenerateTranscript').prop('disabled', false);
+                },
+                error: (xhr) => handleAjaxError(xhr, 'Script generation failed.'),
+                complete: () => toggleButtonLoading(button, false)
+            });
+        });
+
+        $('#btnGenerateTranscript').on('click', function() {
+            const projectId = projectIdInput.val();
+            const button = $(this);
+            toggleButtonLoading(button, true);
+            $.ajax({
+                url: `${apiBaseUrl}/api/make-transcript?projectId=${projectId}`, type: 'POST',
+                success: function() {
+                    swal('In Progress', 'Transcript generation started...', 'info');
+                    setTimeout(() => {
+                        $.get(`${apiBaseUrl}/api/transcript-content?projectId=${projectId}`)
+                            .done(function (data) {
+                                $('#humanizedscript').val(data.transcriptContent).addClass('form-control--active').trigger('change').valid();
+                                swal('Success!', 'Transcript has been generated.', 'success');
+                                $('.media-generation-buttons .btn').prop('disabled', false);
+                            }).fail((xhr) => handleAjaxError(xhr, 'Could not fetch transcript content.'));
+                    }, 3000);
+                },
+                error: (xhr) => handleAjaxError(xhr, 'Transcript generation failed.'),
+                complete: () => toggleButtonLoading(button, false)
+            });
+        });
+
+           $('#btnGenerateImage').on('click', function () {
+        const projectId = projectIdInput.val();
+        if (!projectId) {
+            swal('Error', 'Project ID is missing. Please generate a script first.', 'warning');
+            return;
+        }
+        const button = $(this);
+        toggleButtonLoading(button, true);
+
+        $.ajax({
+            url: `${apiBaseUrl}/api/image-generation?projectId=${projectId}`,
+            type: 'POST',
+            success: function () {
+                swal('Success!', 'Images generated successfully.', 'success');
+                // Add the generated image to the file uploader UI
+                // NOTE: The filename 'img_final.png' is assumed based on your API's behavior.
+                const imageUrl = `${apiBaseUrl}/api/assets?projectId=${projectId}&file=img_final.png`;
+                addGeneratedFileToSection('genimage', imageUrl);
+            },
+            error: (xhr) => handleAjaxError(xhr, 'Image generation failed.'),
+            complete: () => toggleButtonLoading(button, false)
+        });
+    });
+
+    $('#btnGenerateSlideImage').on('click', function () {
+        const projectId = projectIdInput.val();
+        if (!projectId) {
+            swal('Error', 'Project ID is missing. Please generate a script first.', 'warning');
+            return;
+        }
+        const button = $(this);
+        toggleButtonLoading(button, true);
+
+        $.ajax({
+            url: `${apiBaseUrl}/api/slide-image-generation?projectId=${projectId}`,
+            type: 'POST',
+            success: function () {
+                swal('Success!', 'Slide images generated successfully.', 'success');
+                // Add the generated slide image to the file uploader UI
+                // NOTE: The filename 'slide_1.png' is assumed. Adjust if your API generates multiple or different names.
+                const slideImageUrl = `${apiBaseUrl}/api/assets?projectId=${projectId}&file=slide_1.png`;
+                addGeneratedFileToSection('genimage', slideImageUrl);
+            },
+            error: (xhr) => handleAjaxError(xhr, 'Slide image generation failed.'),
+            complete: () => toggleButtonLoading(button, false)
+        });
+    });
+
+        $('#btnGenerateAudio').on('click', function() {
+            const projectId = projectIdInput.val();
+            const button = $(this);
+            toggleButtonLoading(button, true);
+            $.ajax({
+                url: `${apiBaseUrl}/api/audio-generation?projectId=${projectId}`, type: 'POST',
+                success: function() {
+                    swal('Success!', 'Audio generation complete.', 'success');
+                    $('#btnBuildVideo').prop('disabled', false);
+                    addGeneratedFileToSection('audio', `${apiBaseUrl}/api/assets?projectId=${projectId}&file=audio.mp3`);
+                },
+                error: (xhr) => handleAjaxError(xhr, 'Audio generation failed.'),
+                complete: () => toggleButtonLoading(button, false)
+            });
+        });
+
+        $('#btnBuildVideo').on('click', function() {
+            const projectId = projectIdInput.val();
+            const button = $(this);
+            toggleButtonLoading(button, true);
+            $.ajax({
+                url: `${apiBaseUrl}/api/build-video?projectId=${projectId}`, type: 'POST',
+                success: function(data) {
+                    swal('Success!', 'Video built successfully.', 'success');
+                    addGeneratedFileToSection('video', data.videoUrl);
+                },
+                error: (xhr) => handleAjaxError(xhr, 'Video build failed.'),
+                complete: () => toggleButtonLoading(button, false)
+            });
+        });
+
+        $('#btnSubmit').on('click', function(e) { /* ... Your form submission logic ... */ });
+
+
+        // --- DROPDOWN & LOOKUP LOGIC ---
+        function populate(selector, data, valField, textField, selected) {
+            const ddl = $(selector).empty().append($("<option>").val("").text("Choose"));
+            if (data) JSON.parse(data).forEach(i => ddl.append($("<option>").val(i[valField]).text(i[textField])));
+            if (selected) ddl.val(selected);
+        }
+
+        function initializeLookups() {
+            $.get('@Url.Action("lookup_Material_course")', {}, (data) => {
+                populate('#course', data, 'Courseid', 'coursename', strcourse);
+                if (strcourse) $('#course').trigger('change');
+            });
+        }
+
+        $('#course').on('change', function(){
+            let p = { course: $(this).val() }; if(!p.course) return;
+            $.get('@Url.Action("lookup_Material_department")', p, (data) => {
+                populate('#department', data, 'Departmentid', 'departmentname', strdepartment);
+                if (strdepartment) $('#department').trigger('change');
+            });
+        });
+        // ... Repeat for all dropdowns in the chain
+        $('#chapter').on('change', function(){
+            let p = { course: $('#course').val(), department: $('#department').val(), stage: $('#stage').val(), subject: $('#subject').val(), unit: $('#unit').val(), chapter: $(this).val() }; if(!p.chapter) return;
+            $.get('@Url.Action("lookup_Material_lessoninfo")', p, (data) => {
+                populate('#lessoninfo', data, 'Lessonid', 'lessonname', strlessoninfo);
+                if (strlessoninfo) $('#lessoninfo').trigger('change');
+            });
+        });
+
+        $('#lessoninfo').on('change', function() {
+            const id = $(this).val();
+            if (id) {
+                $.get('@Url.Action("lookup_change_Material_lessoninfo")', { 'Lessonid': id }, (data) => {
+                    if (data && data.length > 0) $('#lessoncontent').val(data[0].lessoncontent).prop('disabled', false);
+                });
+            } else {
+                $('#lessoncontent').val('').prop('disabled', true);
+            }
+        });
+
+        // --- HELPER FUNCTIONS ---
+            // --- HELPER & UTILITY FUNCTIONS ---
+
+    function toggleButtonLoading(button, isLoading) {
+        button.prop('disabled', isLoading);
+        button.find('.btn-text').toggleClass('d-none', isLoading);
+        button.find('.spinner-border').toggleClass('d-none', !isLoading);
+    }
+
+    
+    function handleAjaxError(xhr, defaultMessage) {
+        const errorMsg = xhr.responseJSON?.detail || xhr.responseJSON?.error || xhr.responseText || defaultMessage;
+        swal('Error', errorMsg, 'error');
+    }
+
+   
+    function getIconClass(fileName) {
+        if (!fileName) return '/images/file.png';
+        const ext = fileName.split('.').pop()?.toLowerCase();
+        switch (ext) {
+            case 'jpg': case 'jpeg': case 'png': case 'gif': return '/images/image.png';
+            case 'mp3': case 'wav': case 'ogg': return '/images/audio.png';
+            case 'mp4': case 'avi': case 'mov': case 'webm': return '/images/video.png';
+            default: return '/images/file.png';
+        }
+    }
+
+    // --- FILE UPLOAD LOGIC ---
+
+    /**
+     * Initializes all three file upload controls on the page.
+     */
+    function setupAllFileUploaders() {
+        genimageUploader = setupFileUpload('genimage', 'genimagefilesTab', 'genimagefilebtn', 'genimage_existing');
+        audioUploader = setupFileUpload('audio', 'audiofilesTab', 'audiofilebtn', 'audio_existing');
+        videoUploader = setupFileUpload('video', 'videofilesTab', 'videofilebtn', 'video_existing');
+    }
+
+   
+    function setupFileUpload(inputId, filesTabId, fileBtnClass, existingInputId) {
+        const fileInput = document.getElementById(inputId);
+        const filesTab = $('#' + filesTabId);
+        const fileBtn = $('.' + fileBtnClass);
+        const existingInput = $('#' + existingInputId);
+
+        let selectedFiles = []; // For newly user-selected files
+        let existingFiles = (existingInput.val() || "").split('|').filter(Boolean); // Files from the model
+
+        // Main function to draw the file list in the modal
+        function renderFileList() {
+            filesTab.empty();
+
+            let allFiles = [
+                ...existingFiles.map((file, index) => ({ name: file, url: file, isNew: false, originalIndex: index })),
+                ...selectedFiles.map((file, index) => ({ name: file.name, url: URL.createObjectURL(file), isNew: true, originalIndex: index }))
+            ];
+
+            allFiles.forEach((file, displayIndex) => {
+                const row = createRow(file.name, file.url, file.isNew, file.originalIndex);
+                filesTab.append(row);
+            });
+
+            updateFileCount();
+        }
+
+        // Creates a single <tr> for the file list table
+        function createRow(fileName, fileUrl, isNew, originalIndex) {
+            const displayName = fileName.substring(fileName.lastIndexOf('/') + 1);
+            const iconPath = getIconClass(fileName);
+
+            const row = $('<tr>');
+            const deleteBtn = $('<td class="delete_lst"><span class="btn btn-sm btn-danger">&times;</span></td>').on('click', () => {
+                if (isNew) {
+                    selectedFiles.splice(originalIndex, 1);
+                } else {
+                    existingFiles.splice(originalIndex, 1);
+                    existingInput.val(existingFiles.join('|'));
+                }
+                renderFileList(); // Re-render the list with updated arrays and indices
+            });
+
+            row.append(`<td><img src="${getIconClass(fileName)}" alt="icon"/></td>`);
+            row.append(`<td><a href="${fileUrl}" target="_blank">${displayName}</a></td>`);
+            row.append(deleteBtn);
+            return row;
+        }
+
+        function updateFileCount() {
+            const total = selectedFiles.length + existingFiles.length;
+            fileBtn.text(`${total} files selected`);
+        }
+
+        fileInput.addEventListener('change', (e) => {
+            selectedFiles.push(...e.target.files);
+            renderFileList();
+        });
+
+        renderFileList(); // Initial render
+
+        return {
+            addGeneratedFile: function(url) {
+                if (!existingFiles.includes(url)) {
+                    existingFiles.push(url);
+                    existingInput.val(existingFiles.join('|'));
+                    renderFileList();
+                }
+            },
+            getSelectedFiles: () => selectedFiles
+        };
+    }
+        function addGeneratedFileToSection(inputType, fileUrl) {
+            const uploader = window[inputType + 'Uploader'];
+            if (uploader) {
+                uploader.addGeneratedFile(fileUrl);
+            }
+        }
+    });
+</script> *@

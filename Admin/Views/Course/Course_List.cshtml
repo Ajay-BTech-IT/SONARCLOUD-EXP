@@ -1,0 +1,504 @@
+
+					<!--This code generated from tDev Powered by Mahat, Build Number :#2024-01-001(Updated on 06-01-2024 12:57PM) on 7/16/2025 9:46:59 AM -->
+					@using Microsoft.AspNetCore.Http
+					@inject IHttpContextAccessor HttpContextAccessor
+                    @using Admin;
+					@model SyllabusPro.Models.CourseModel
+					@{
+					ViewData["Title"] = @Resource.courselist;
+					Layout = "~/Views/Shared/_Layout.cshtml";
+					}
+
+					<div class="card " style="padding:20px;">
+					<div class="mobileHeader"><!--form_card_header-->
+					<div class="row">
+					<div class="col-sm-12 col-xs-12">
+					<h3 class="formHdr">@Resource.courselist</h3>
+					</div>
+					</div>
+					</div><!--form_card_header-->
+					<div class="card-body" style="padding:1px;padding-top:0px;">
+
+					@if(TempData["errMessage"] != null)
+					{
+					<div class="row">
+					<div class="col-sm-12 col-xs-12">
+					<div class="alert alert-danger alert-dismissible ">
+					<button type="button" class="close" data-dismiss="alert" aria-label="Close">
+					<span aria-hidden="true">x</span>
+					</button>
+					Info :  @TempData["errMessage"]
+					</div>
+					</div>
+					</div>
+					}
+
+					@if(TempData["message"] != null)
+					{
+					<div class="row">
+					<div class="col-sm-12 col-xs-12">
+					<div class="alert alert-success alert-dismissible ">
+					<button type="button" class="close" data-dismiss="alert" aria-label="Close">
+					<span aria-hidden="true">x</span>
+					</button>
+					Info :  @TempData["message"]
+					</div>
+					</div>
+					</div>
+					}
+
+					<input type="hidden" id="Courseid" name="Courseid"/>
+					<div class="row">
+								<div class="col-sm-2 col-xs-12 p-2">
+								<div>
+								<div class="form-group form-group--float-above my-3" > 
+								<label for="tenantid" class="tenant_display">@Resource.tenantdisplayname</label>
+								<select name="tenantid" id="tenantid" class="form-control">
+								</select>
+								<i class="form-group__bar"></i>
+								</div>
+
+								<div id="tenantid-error" class="help-block" style="display: none" role="alert"></div>
+								</div>
+								</div>
+								
+								</div>
+
+					<div class="row"><div class="col-sm-12 col-xs-12">
+					<div class="table-responsive" style="margin:0px;">
+					<table id="tblCourse" class="table order-column hover responsive nowrap mahatTableWidthSetter" style="margin:0px; ">
+					<thead class="thead-default">
+					<tr>
+                    
+					<th>@Resource.course_coursecode</th>
+<th>@Resource.course_coursename</th>
+<th>@Resource.tenantdisplayname</th>
+
+					<th class="all">Action</th>
+					
+
+					</tr>
+					</thead>
+					<tbody></tbody>
+					
+					</table>
+					</div>
+
+					</div>
+					
+					
+					</div>
+					
+					</div>
+					</div>
+					
+                    <link href="~/components/jquery-colorbox/colorbox.css" rel="stylesheet" />
+                    <script src="~/components/jquery-colorbox/jquery.colorbox.js"></script>
+                    <link href="~/css/GallaryContent/style.css" rel="stylesheet" />
+                    <link href="~/components/starrr/starrr.css" rel="stylesheet" />
+					
+					<script type="text/javascript">
+
+                 var arr_selected_for_verification = [];
+
+					function fill_Course()
+					{
+						
+
+					var sendFilterData = {
+								"tenantid":($("#tenantid").val() ? $("#tenantid").val() : str_tenantid),
+								 
+								}
+
+					
+
+
+					
+
+var table=$("#tblCourse").DataTable({
+columnDefs: [{ 
+     targets: -1,
+     title: '<i class="fa fa-pencil fa-lg"></i>'
+  }],
+        
+		destroy:true,
+"orderMulti": false,
+	"order": [],"aaSorting": [],
+ 	autoWidth: !1,responsive:!0,
+	lengthMenu: [
+	[15, 30, 45, -1],
+	["15 Rows", "30 Rows", "45 Rows", "Everything"]
+	],
+	language: {
+	searchPlaceholder: "Search for records..."
+	},
+	 language: { search: '<i class="fa fa-search"></i>', searchPlaceholder: "Search for records..." },
+	dom: "Bfrtip", sDom: '<"dataTables__top"lfB>rt<"dataTables__bottom"ip><"clear">',
+  
+	buttons: [{
+	extend: "excelHtml5",
+	title: "List Of Course Data"
+	}, {
+	extend: "csvHtml5",
+	title: "List Of Course Data"
+	}, {
+	extend: "print",
+	title: "List Of Course Data"
+	}],
+ initComplete: function(a, b) {
+
+
+
+      $(this).closest(".dataTables_wrapper").find(".dt-buttons").hide();
+      
+if ($('#btnFilter').length) {
+     $(this).closest(".dataTables_wrapper").find(".dataTables_length").prepend(`
+        <i class="automatonShowFilter actions__item mdi material-icons">filter_alt</i>
+      `);
+ }
+var Actions=getAutho("Course","create")
+		if(Actions != undefined){
+			var create_URL = "@Url.Action("entry.viewname", "Course")"
+		    create_URL = create_URL.replace("entry.viewname", Actions.actionmethodname);
+            
+            $(this).closest(".dataTables_wrapper").find(".dataTables__top").prepend(`
+           
+        <div class="dataTables_buttons actions">
+            <div class="input-group prefix">
+	                        <span class="input-group-addon">
+	                        <i class="material-icons">search</i>
+	                        </span>
+	                        <input type="text" class="form-control dt-global-search" placeholder="Search..." />
+                        </div>
+          <div class="dropdown actions__item cma_top_icon">
+            <i data-toggle="dropdown" class="material-icons">share</i>
+            <ul class="dropdown-menu dropdown-menu-right">
+              <a href="javascript: void 0" class="dropdown-item" data-table-action="excel">Excel (.xlsx)</a>
+              <a href="javascript: void 0" class="dropdown-item" data-table-action="csv">CSV (.csv)</a>
+             
+            </ul>
+          </div>
+         <div class="dropdown actions__item cma_top_icon">
+                                    <i data-toggle="dropdown" class="material-icons">settings</i>
+                                    <ul class="dropdown-menu dropdown-menu-right ColVis_collection">
+                                    <li>
+                                                                <label> @Resource.course_coursecode
+ <input type="checkbox" class="colvis_switch" data-column="0" checked /></label>
+                                                              </li>
+<li>
+                                                                <label> @Resource.course_coursename
+ <input type="checkbox" class="colvis_switch" data-column="1" checked /></label>
+                                                              </li>
+   
+                                    </ul>
+                                    </div>
+
+         <a href="create_URL" class="btn btn-rounded add-row-btn cma_add_button">Add <span class="material-icons">add</span></a>
+        </div>
+      `.replace("create_URL", create_URL))
+if ($(this).hasClass('make-active')) {
+        $('tbody', $(this)).children('tr').first().addClass('active-row');
+        setTimeout(() => {
+          $('.active-row td:visible:last').addClass('last-active-td');
+        }, 200);
+      }
+      $(this).closest(".dataTables_wrapper").find(".dt-global-search").on('keyup', function() {
+        table.search(this.value).draw();
+      });
+
+        }
+            else{
+            $(this).closest(".dataTables_wrapper").find(".dataTables__top").prepend(` 
+        
+        
+        <div class="dataTables_buttons actions">
+        <div class="input-group prefix">
+	                        <span class="input-group-addon">
+	                        <i class="material-icons">search</i>
+	                        </span>
+	                        <input type="text" class="form-control dt-global-search" placeholder="Search..." />
+                        </div>
+          <div class="dropdown actions__item cma_top_icon">
+            <i data-toggle="dropdown" class="material-icons">share</i>
+            <ul class="dropdown-menu dropdown-menu-right">
+              <a href="javascript: void 0" class="dropdown-item" data-table-action="excel">Excel (.xlsx)</a>
+              <a href="javascript: void 0" class="dropdown-item" data-table-action="csv">CSV (.csv)</a>
+             
+            </ul>
+          </div>
+         <div class="dropdown actions__item cma_top_icon">
+                                    <i data-toggle="dropdown" class="material-icons">settings</i>
+                                    <ul class="dropdown-menu dropdown-menu-right ColVis_collection">
+                                    <li>
+                                                                <label> @Resource.course_coursecode
+ <input type="checkbox" class="colvis_switch" data-column="0" checked /></label>
+                                                              </li>
+<li>
+                                                                <label> @Resource.course_coursename
+ <input type="checkbox" class="colvis_switch" data-column="1" checked /></label>
+                                                              </li>
+   
+                                    </ul>
+                                    </div>
+        </div>
+      `)
+if ($(this).hasClass('make-active')) {
+        $('tbody', $(this)).children('tr').first().addClass('active-row');
+        setTimeout(() => {
+          $('.active-row td:visible:last').addClass('last-active-td');
+        }, 200);
+      }
+      $(this).closest(".dataTables_wrapper").find(".dt-global-search").on('keyup', function() {
+        table.search(this.value).draw();
+      });
+
+        }
+        
+    }
+	 ,columns: [
+            
+		{data: 'coursecode'},
+{data: 'coursename'},
+{data: '_tenantname'},
+
+		{
+                    "sName": "courseid",
+                    "bSearchable": false,
+                    "bSortable": false,
+                    data: 'courseid', "className": "dt-center",
+                    mRender: function(data, type, row) {
+                    var Actions=getAuthoController("Course")
+		            var appendMessage='';
+                    if(Actions !=undefined)
+                    {
+                    for (var index = 0; index < Actions.length; ++index) {
+                    var entry = Actions[index];
+			 
+                    if(entry.viewname !="list" && entry.viewname !="list_verify_approved" && entry.viewname !="list_verify" && entry.viewname !="create" && entry.viewname !="post" && entry.viewname !="getall" && entry.viewname !="get" && entry.viewname !="check_user" && entry.viewname !="change_password"){
+                    var URL = "@Url.Action("entry.viewname", "Course")?Courseid=" + row["courseid"]
+                    URL = URL.replace("entry.viewname", entry.actionmethodname);
+			 
+                    if(entry.viewname=="delete")
+                    {
+	                    
+	                    appendMessage+='<a href="' + URL + '" class="dropdown-item deleteRecordFromTable">'+entry.actiondisplayname+'</a>' 	
+				   
+				
+                    }
+                    
+                    else
+                    {
+                     
+	                    appendMessage+='<a href="' + URL + '" class="dropdown-item">'+entry.actiondisplayname+'</a>' 
+                    }
+			 
+                    }					 
+						 
+                    }
+								
+                    if(appendMessage =="")
+                    {
+                    return '-'
+
+                    }
+                    else
+                    {
+                    return '<div class="dropdown actions__item">' +
+                    '<i data-toggle="dropdown" class="fa fa-ellipsis-h"></i>' +
+                    '<div class="dropdown-menu dropdown-menu-right">' + appendMessage +
+		 
+
+                    '</div>' +
+                    '</div>'
+                    }
+
+
+
+                    }
+                    else
+                    {
+                    return '-'
+
+                    }
+
+
+                    }
+                    }
+	
+
+	 ],
+	ajax: {
+	url: "@Url.Action("get_Course_List", "Course")",
+	type: 'GET',
+	dataType: 'json',
+	dataSrc: '',
+	data: sendFilterData,
+	error: function(jqXHR, textStatus, errorThrown) {
+	if (JSON.stringify(jqXHR.responseText) == "\"API Authorization failed\"")
+	{
+	swal({
+	title: 'Failed!',
+	text: jqXHR.responseText,
+	type: 'error',
+	buttonsStyling: false,
+	confirmButtonClass: 'btn btn-primary',
+	allowOutsideClick: false
+	}).then(function() {
+	window.location = "@Url.Action("AuthorizationFailed", "users")"
+	}) 
+	}
+	else
+	{
+		swal({
+		title: 'Contact Administrator !',
+		text: jqXHR.responseText,
+		type: 'error',
+		buttonsStyling: false,
+		confirmButtonClass: 'btn btn-primary'
+		}) 
+	}
+	}
+	}
+	})
+     
+	  
+ $('body').on('click', '.ColVis_collection li', function(a) {
+    event.stopPropagation();
+  });
+ 
+ $('body').on('change', '.colvis_switch', function(a) {
+    var column = table.column($(this).attr('data-column'));
+    column.visible(!column.visible());
+  });
+
+
+ 
+
+   
+	 
+
+
+	
+
+
+							
+					}
+                    	
+
+					$(document).ready(function () {
+
+
+					fill_Course()
+
+
+					var Actions=getAutho("Course","list")
+					if(Actions == undefined){
+					window.location = "@Url.Action("RoleAuthorizationFailed", "users")"
+					}
+
+
+
+
+					});
+					
+
+                    $("body").on("click", "[data-table-action]", function(a) {
+                    a.preventDefault();
+                    var b = $(this).data("table-action");
+                    console.log('dataTables_wrapper', $(this).closest(".dataTables_wrapper").find(".buttons-print"));
+                    if ("excel" === b && $(this).closest(".dataTables_wrapper").find(".buttons-excel").trigger("click"), "csv" === b && $(this).closest(".dataTables_wrapper").find(".buttons-csv").trigger("click"), "print" === b && $(this).closest(".dataTables_wrapper").find(".buttons-print").trigger("click"), "fullscreen" === b) {
+                    var c = $(this).closest(".card");
+                    c.hasClass("card--fullscreen") ? (c.removeClass("card--fullscreen"), $("body").removeClass("data-table-toggled")) : (c.addClass("card--fullscreen"), $("body").addClass("data-table-toggled"))
+                    }
+                    });
+					</script>
+					
+					
+					
+					
+								<script>
+								$(document).ready(function () {
+								$("#tenantid").change(function(){
+								fill_Course();
+								})
+
+								$("#btnFilter").click(function(){
+								fill_Course();
+								})
+								});
+								</script> 
+
+<script>
+
+$(document).ready(function () {
+if("@Context.Session.GetString("SyllabusProshowtenant")" =="Y")
+ {
+$.ajax({
+url: '@Url.Action("get_project_tenant","tenant")',
+dataType: 'json',
+data:{"tenantid": str_tenantid },
+success: function(data) {
+if (data.length > 0) {
+    data = data.filter(item => item.firstname !== null);
+    data.sort((a, b) =>
+    String(a.firstname).toLowerCase().localeCompare(String(b.firstname).toLowerCase()) 
+    );
+}
+
+
+var ddltarget = "#tenantid"
+$(ddltarget).empty();
+$(ddltarget).append("<option value=''>Choose</option>") 
+$.each(data, function(index, optionDataInner) {
+
+
+
+if(str_tenantid == optionDataInner.tenantid)
+{
+$(ddltarget).append("<option selected value='" + optionDataInner.tenantid + "'>" + optionDataInner.firstname + "</option>")
+}else{
+$(ddltarget).append("<option value='" + optionDataInner.tenantid + "'>" + optionDataInner.firstname + "</option>")
+};
+});
+$(ddltarget).select2()
+},
+error: function(jqXHR, textStatus, errorThrown) {
+if (JSON.stringify(jqXHR.responseText) == "\"API Authorization failed\"")
+{
+swal({
+title: 'Failed!',
+text: jqXHR.responseText,
+type: 'error',
+buttonsStyling: false,
+confirmButtonClass: 'btn btn-primary',
+allowOutsideClick: false
+}).then(function() {
+window.location = "@Url.Action("AuthorizationFailed", "users")"
+}) 
+}
+else
+{
+swal({
+title: 'Contact Administrator !',
+text: jqXHR.responseText,
+type: 'error',
+buttonsStyling: false,
+confirmButtonClass: 'btn btn-primary'
+}) 
+}
+}
+})
+}else
+{
+
+	$(".tenant_display").hide()
+}
+});
+</script>
+
+
+					
+                    
+                    
+                    
+					
